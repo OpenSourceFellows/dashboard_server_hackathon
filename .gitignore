@@ -1,0 +1,15 @@
+node_modules
+.pnpm-store
+
+# Logs
+logs/
+*.log
+pnpm-debug.log*
+
+# Build artifacts
+dist/
+
+# Possibly system-incompatable symlinks
+start
+stop
+rebuild

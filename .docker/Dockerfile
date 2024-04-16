@@ -1,0 +1,13 @@
+FROM node:20-alpine
+
+# This will install pnpm (https://nodejs.org/api/corepack.html)
+RUN corepack enable
+
+ARG WORKDIR=/amplify_server
+WORKDIR ${WORKDIR}
+
+# Adding package.json first will cache our dependencies so
+# that they do not have to be re-installed when the image rebuilds
+ADD package.json ${WORKDIR}
+
+EXPOSE 5000
