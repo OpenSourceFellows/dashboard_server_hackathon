@@ -4,7 +4,7 @@ This repository houses the source code for the Amplify front-end. It uses Vue 3 
 
 ## Recommended IDE Setup
 
-We **highly** recommend [VS Code](https://code.visualstudio.com/) for its great plugins. The project is also setup for auto-linting with VSCode on file save! You'll need at least the [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) plugin. Once you open the source code in VSCode, some other convenient plugins should also be recommended to you.
+We **highly** recommend [VS Code](https://code.visualstudio.com/) for its great plugins. The project is also setup for auto-linting with VSCode on file save!
 
 ## Running the App
 
