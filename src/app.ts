@@ -8,9 +8,9 @@ const port = process.env.PORT;
 if (!port) throw new Error('ENV ERROR: No port configured!');
 
 app.get('/', (_req, res) => {
-	res.status(200).json({ msg: 'yeah boi' }).end();
+  res.status(200).json({ msg: 'yeah boi' }).end();
 });
 
 app.listen(port, () => {
-	console.log(`Listening on port ${port}`);
+  console.log(`Listening on port ${port}`);
 });

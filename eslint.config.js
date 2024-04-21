@@ -190,10 +190,7 @@ export default tseslint.config({
 		indent: 'off',
 		'@typescript-eslint/indent': [
 			'error',
-			'tab',
-			{
-				SwitchCase: 1,
-			},
+			2
 		],
 		'keyword-spacing': 'off',
 		'@typescript-eslint/keyword-spacing': 'error',
