@@ -19,5 +19,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "src/**/*.ts", 
+    ".eslint/**/*.js", // Include extra linter rule files
+    "**.config.js", // Include extra config files. They should have a .js since they won't be getting compiled.
+  ]
 }
