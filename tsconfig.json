@@ -4,11 +4,7 @@
     "useDefineForClassFields": true,
     "allowSyntheticDefaultImports": true,
     "module": "ESNext",
-    "lib": [
-      "ES2020",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2020"],
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
