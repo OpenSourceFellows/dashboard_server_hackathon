@@ -12,7 +12,6 @@ export default tseslint.config({
 			parser: '@typescript-eslint/parser',
 			project: [
 				'./tsconfig.json',
-				// './tsconfig.test.json',
 			]
 		},
 	},
@@ -24,8 +23,7 @@ export default tseslint.config({
 	],
 	ignores: [
 		'dist/*', // Ignore build artifacts
-		'eslint.config.js', // Ignores this file,
-		'alias.config.js'
+		'eslint.config.js', // Ignores this file
 	], 
 	extends: [
 		eslint.configs.recommended,
