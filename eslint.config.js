@@ -10,7 +10,10 @@ export default tseslint.config({
 			ecmaVersion: 'latest',
 			sourceType: 'module',
 			parser: '@typescript-eslint/parser',
-			project: './tsconfig.json',
+			project: [
+				'./tsconfig.json',
+				// './tsconfig.test.json',
+			]
 		},
 	},
 	files: [
@@ -21,7 +24,8 @@ export default tseslint.config({
 	],
 	ignores: [
 		'dist/*', // Ignore build artifacts
-		'eslint.config.js' // Ignores this file
+		'eslint.config.js', // Ignores this file,
+		'alias.config.js'
 	], 
 	extends: [
 		eslint.configs.recommended,
