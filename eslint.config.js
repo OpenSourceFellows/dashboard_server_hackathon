@@ -10,9 +10,7 @@ export default tseslint.config({
 			ecmaVersion: 'latest',
 			sourceType: 'module',
 			parser: '@typescript-eslint/parser',
-			project: [
-				'./tsconfig.json',
-			]
+			project: './tsconfig.json',
 		},
 	},
 	files: [
