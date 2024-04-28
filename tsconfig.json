@@ -2,7 +2,9 @@
   "compilerOptions": {
     "target": "ES2020",
     "useDefineForClassFields": true,
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
     "lib": ["ES2020"],
     "skipLibCheck": true,
@@ -11,7 +13,7 @@
       "@/*": ["./src/*"],
       "@db/*": ["./src/db/*"],
     },
-    "outDir": "dist/",
+    "outDir": "./dist",
 
     /* Linting */
     "strict": true,
@@ -23,5 +25,10 @@
     "src/**/*.ts", 
     ".eslint/**/*.js", // Include extra linter rule files
     "**.config.js", // Include extra config files. They should have a .js since they won't be getting compiled.
-  ]
+  ],
+  // TODO: We need to be able to exclude test files from compilation, but having this exclude block breaks type hints and linting.
+  // "exclude": [ // Don't compile test files since they're not used in build
+  //  "src/**/*.test.ts",
+  //  "src/**/*.spec.ts"
+  // ]
 }

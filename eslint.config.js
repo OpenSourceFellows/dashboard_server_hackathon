@@ -21,7 +21,7 @@ export default tseslint.config({
 	],
 	ignores: [
 		'dist/*', // Ignore build artifacts
-		'eslint.config.js' // Ignores this file
+		'eslint.config.js', // Ignores this file
 	], 
 	extends: [
 		eslint.configs.recommended,

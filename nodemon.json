@@ -1,6 +1,6 @@
 {
   "ignore": ["node_modules"],
   "watch": ["src"],
-  "exec": "pnpm tsc && pnpm serve",
+  "exec": "pnpm tsx src/app.ts",
   "ext": "ts"
 }
