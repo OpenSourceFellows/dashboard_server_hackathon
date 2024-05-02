@@ -143,7 +143,7 @@ export default tseslint.config({
 		],
 		'@typescript-eslint/consistent-type-definitions': [
 			'error',
-			'type',
+			'interface',
 		],
 		'@typescript-eslint/consistent-type-exports': [
 			'error',

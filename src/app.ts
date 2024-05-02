@@ -1,11 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
+import validateConfig from '@/config/config-check.ts';
 
 const app = express();
 
-const port = process.env.PORT;
+validateConfig();
 
-if (!port) throw new Error('ENV ERROR: No port configured!');
+const port = process.env.PORT;
 
 app.get('/', (_req, res) => {
   res.status(200).json({ msg: 'yeah boi' }).end();
