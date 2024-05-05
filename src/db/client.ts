@@ -1,23 +1,23 @@
 import 'dotenv/config';
 import { Sequelize } from 'sequelize';
 
-const {
-  DB_USER, 
-  DB_PASSWORD,
-  DB_HOST,
-  DB_PORT,
-  DB_NAME,
-} = process.env;
+function createSequelize(config: NodeJS.ProcessEnv) {
+  return new Sequelize(
+    config.DB_NAME,
+    config.DB_USER,
+    config.DB_PASSWORD,
+    {
+      dialect: 'postgres',
+      host: config.DB_HOST,
+      port: parseInt(config.DB_PORT), 
+    },
+  );
+}
 
-const sequelize = new Sequelize(
-  DB_NAME,
-  DB_USER,
-  DB_PASSWORD,
-  {
-    dialect: 'postgres',
-    host: DB_HOST,
-    port: parseInt(DB_PORT), 
-  },
-);
+async function connectToDB() {
+  const sequelize = createSequelize(process.env);
 
-export default sequelize;
+  await sequelize.authenticate();
+}
+
+export default connectToDB;

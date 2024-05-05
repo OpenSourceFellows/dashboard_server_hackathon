@@ -1,10 +1,14 @@
 import 'dotenv/config';
 import express from 'express';
-import validateConfig from '@/config/config-check.ts';
+import connectToDB from '@db/client.ts';
 
 const app = express();
 
-validateConfig();
+try {
+  await connectToDB();
+} catch (error) {
+  console.error(error);
+}
 
 const port = process.env.PORT;
 
