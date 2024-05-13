@@ -1,0 +1,16 @@
+// Setup for sequelize-cli, which handles
+// bootstrapping, migrations, seeding, etc.
+
+// Unfortunately, Sequelize does not support a TS
+// workflow for migrations yet, and we have to use
+// the older CommonJS module-handling.
+const path = require('path');
+
+const cwd = __dirname
+
+module.exports = {
+  config: path.resolve(cwd, 'src', 'db', 'config', 'config.cjs'),
+  'models-path': path.resolve(cwd, 'src', 'db', 'models'),
+  'seeders-path': path.resolve(cwd, 'src', 'db', 'seeders'),
+  'migrations-path': path.resolve(cwd, 'src', 'db', 'migrations')
+}
