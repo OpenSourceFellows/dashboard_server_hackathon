@@ -12,8 +12,8 @@ try {
 
 const port = process.env.PORT;
 
-app.get('/', (_req, res) => {
-  res.status(200).json({ msg: 'yeah boi' }).end();
+app.get('/', async (_req, res) => {
+  return res.status(200).json({ msg: 'yeah boi' }).end();
 });
 
 app.listen(port, () => {

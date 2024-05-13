@@ -1,5 +1,6 @@
 import 'dotenv/config';
-import { Sequelize } from 'sequelize';
+import { Sequelize } from 'sequelize-typescript';
+import ModelRegistry from '@db/models/model-registry.ts';
 
 function createSequelize(config: NodeJS.ProcessEnv) {
   return new Sequelize(
@@ -9,7 +10,8 @@ function createSequelize(config: NodeJS.ProcessEnv) {
     {
       dialect: 'postgres',
       host: config.DB_HOST,
-      port: parseInt(config.DB_PORT), 
+      port: parseInt(config.DB_PORT),
+      models: ModelRegistry,
     },
   );
 }
