@@ -16,10 +16,16 @@ function createSequelize(config: NodeJS.ProcessEnv) {
   );
 }
 
-async function connectToDB() {
+async function connectToDB(): Promise<Sequelize> {
   const sequelize = createSequelize(process.env);
 
   await sequelize.authenticate();
+
+  return sequelize;
 }
 
-export default connectToDB;
+async function closeDbConnection(sequelize: Sequelize) {
+  await sequelize.close();
+}
+
+export { connectToDB, closeDbConnection };
