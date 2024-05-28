@@ -1,0 +1,4 @@
+name: test-automation
+on: pull-request
+jobs: 
+  runs-on: ubuntu-latest
