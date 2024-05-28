@@ -3,6 +3,7 @@ import { Sequelize } from 'sequelize-typescript';
 import ModelRegistry from '@db/models/model-registry.ts';
 
 function createSequelize(config: NodeJS.ProcessEnv) {
+  const port = config.DB_PORT ? parseInt(config.DB_PORT) : 5432; // Default PostgreSQL port
   return new Sequelize(
     config.DB_NAME,
     config.DB_USER,
@@ -10,8 +11,9 @@ function createSequelize(config: NodeJS.ProcessEnv) {
     {
       dialect: 'postgres',
       host: config.DB_HOST,
-      port: parseInt(config.DB_PORT),
+      port: port,
       models: ModelRegistry,
+      logging: false, // Disable logging; set to console.log for enabling logging
     },
   );
 }
