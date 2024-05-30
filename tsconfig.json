@@ -20,7 +20,7 @@
 
     // For type hints and Intellisense
     "typeRoots": [
-      "src/types/env.d.ts",
+      "src/types",
       "node_modules/@types"
     ],
     "lib": ["ES2020"],
@@ -39,7 +39,8 @@
     "src/**/*.ts",
     "src/**/*.*js",
     ".eslint/**/*.js", // Include extra linter rule files
-    "**.config.js", // Include extra config files. They should have a .js since they won't be getting compiled.
+    "**.config.js",    // Include extra config files. They should have a .js since they won't be getting compiled.
+    ".jest/**/*.ts"
   ],
   // TODO: We need to be able to exclude test files from compilation, but having this exclude block breaks type hints and linting.
   // "exclude": [ // Don't compile test files since they're not used in build

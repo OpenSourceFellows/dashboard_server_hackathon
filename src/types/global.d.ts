@@ -1,3 +1,5 @@
+import { type Sequelize } from 'sequelize-typescript';
+
 declare global {
   // This is overriding the declaration for the generic
   // NodeJS.ProcessEnv interface to tailor it to our app.
@@ -11,6 +13,11 @@ declare global {
       DB_PORT: string;
       DB_NAME: string;
     }
+  }
+
+  /* eslint-disable */
+  namespace globalThis {
+    var sequelize: Sequelize; // The var keyword MUST be used here, which conflicts with a linting rule.
   }
 }
 
