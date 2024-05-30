@@ -7,8 +7,8 @@ jobs:
   run-all-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: exho 
-        run: echo "Hello i am running"
+      - name: echo 
+        run: echo "Run all tests job started"
       - name: Checkout repo code
         uses: actions/checkout@v4
       - name: Setup Docker
