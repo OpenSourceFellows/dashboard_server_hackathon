@@ -1,19 +1,6 @@
 import AdvocacyGroup from "../AdvocacyGroup.ts";
-import { connectToDB,disconnectFromDB } from "@/db/client.ts";
 
 describe('AdvocacyGroup Model', () => {
-
-	// Synchronizes model with database
-	beforeAll(async () => {
-		await connectToDB()
-		// Ensure the model is synced with the database
-		await AdvocacyGroup.sync({ force: true });
-	});
-	
-	// Closes sequelize connection after tests
-	afterAll(async () => {
-		await disconnectFromDB()
-	});
 
 	it('tests creation of model instance of Advocacy Group', async () => {
 		const advocacyGroup = await AdvocacyGroup.create({
