@@ -254,7 +254,8 @@ export default tseslint.config({
         ],
       },
     ],
-    // Disabled for now as it causes too many weird TypeScript issues. I'm not sure whether the problems are caused by bugs in TS or problems in my types.
+    // Disabled for now as it causes too many weird TypeScript issues. I'm not
+    // sure whether the problems are caused by bugs in TS or problems in my types.
     // TODO: Try to re-enable this again in 2026.
     // '@typescript-eslint/method-signature-style': 'error',
 
@@ -285,21 +286,28 @@ export default tseslint.config({
     ],
 
     // TODO: Try to enable this again in 2025.
-    // Disabled for now. This is a great rule. It's just that TypeScript is not good enough yet to not use `any` in many places.
-    // For example: https://github.com/sindresorhus/refined-github/pull/2391#discussion_r318995182
-    // '@typescript-eslint/no-explicit-any': [
-    //   'error',
-    //   {
-    //     fixToUnknown: true,
-    //     ignoreRestArgs: true
-    //   }
-    // ],
+    /* Disabled for now. This is a great rule.
+  It's just that TypeScript is not good enough yet to not use `any` in many places.
+    For example:
+  https://github.com/sindresorhus/refined-github/pull/2391#discussion_r318995182
+    '@typescript-eslint/no-explicit-any': [
+      'error',
+      {
+        fixToUnknown: true,
+        ignoreRestArgs: true
+      }
+    ], */
 
     '@typescript-eslint/no-extra-non-null-assertion': 'error',
 
-    // Disabled because it's buggy. It transforms `...(personalToken ? {Authorization: `token ${personalToken}`} : {})` into `...personalToken ? {Authorization: `token ${personalToken}`} : {}` which is not valid.
-    // https://github.com/typescript-eslint/typescript-eslint/search?q=%22no-extra-parens%22&state=open&type=Issues
+    /* Disabled because it's buggy. It transforms
+  `... (personalToken ? {Authorization: `token ${personalToken}`} : {})`
+  into
+  `...personalToken ? {Authorization: `token ${personalToken}`} : {}`
+  which is not valid.
+    https://github.com/typescript-eslint/typescript-eslint/search?q=%22no-extra-parens%22&state=open&type=Issues
     'no-extra-parens': 'off',
+  */
     // '@typescript-eslint/no-extra-parens': [
     //   'error',
     //   'all',
@@ -328,13 +336,16 @@ export default tseslint.config({
     'no-void': [
       'error',
       {
-        allowAsStatement: true, // To allow `ignoreVoid` in `@typescript-eslint/no-floating-promises`
+        // To allow `ignoreVoid` in `@typescript-eslint/no-floating-promises`
+        allowAsStatement: true,
       },
     ],
     '@typescript-eslint/no-floating-promises': [
       'error',
       {
-        ignoreVoid: true, // Prepend a function call with `void` to mark it as not needing to be await'ed, which silences this rule.
+        // Prepend a function call with `void`
+        // to mark it as not needing to be await'ed, which silences this rule.
+        ignoreVoid: true,
         ignoreIIFE: true,
       },
     ],
@@ -361,10 +372,12 @@ export default tseslint.config({
     '@typescript-eslint/no-non-null-asserted-nullish-coalescing': 'error',
     '@typescript-eslint/no-non-null-asserted-optional-chain': 'error',
 
-    // Disabled for now. There are just too many places where you need to use it because of incorrect types, for example, the Node.js types.
-    // TODO: Try to enable this again in 2023.
-    // '@typescript-eslint/no-non-null-assertion': 'error',
-
+    /* Disabled for now. There are just too many places
+  where you need to use it because of incorrect types,
+  for example, the Node.js types.
+    TODO: Try to enable this again in 2023.
+    '@typescript-eslint/no-non-null-assertion': 'error',
+    */
     'no-redeclare': 'off',
     '@typescript-eslint/no-redeclare': 'error',
     'no-restricted-imports': 'off',
@@ -383,8 +396,10 @@ export default tseslint.config({
         ],
       },
     ],
-    // The rule is buggy and keeps inferring `any` for types that are not `any`. Just a lot of false-positives.
-    // '@typescript-eslint/no-redundant-type-constituents': 'error',
+    /* The rule is buggy and keeps inferring `any` for types that
+  are not `any`. Just a lot of false-positives.
+    '@typescript-eslint/no-redundant-type-constituents': 'error',
+    */
 
     '@typescript-eslint/no-require-imports': 'error',
     '@typescript-eslint/no-this-alias': [
@@ -397,14 +412,17 @@ export default tseslint.config({
     '@typescript-eslint/no-throw-literal': [
       'error',
       {
-        // This should ideally be `false`, but it makes rethrowing errors inconvenient. There should be a separate `allowRethrowingUnknown` option.
+        /* This should ideally be `false`, but it makes rethrowing errors inconvenient.
+    There should be a separate `allowRethrowingUnknown` option.
+    */
         allowThrowingUnknown: true,
         allowThrowingAny: false,
       },
     ],
     '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'error',
 
-    // `no-unnecessary-condition` is essentially a stricter version of `no-constant-condition`, but that isn't currently enabled
+    // `no-unnecessary-condition` is essentially a stricter version of
+    // `no-constant-condition`, but that isn't currently enabled
     'no-constant-condition': 'error',
 
     // TODO: Try to enable this again in 2025 *if* the following are resolved:
@@ -434,7 +452,8 @@ export default tseslint.config({
     'no-unused-expressions': 'off',
     '@typescript-eslint/no-unused-expressions': 'error',
     'no-unused-vars': 'off',
-    // NOTE: TypeScript already catches unused variables. Let us know if there's something this rule catches that TypeScript does not.
+    // NOTE: TypeScript already catches unused variables.
+    // Let us know if there's something this rule catches that TypeScript does not.
     // '@typescript-eslint/no-unused-vars': [
     //   'error',
     //   {
@@ -528,7 +547,9 @@ export default tseslint.config({
       },
     ],
 
-    // Disabled for now. It's too buggy. It fails to detect when try/catch is used, await inside blocks, etc. It's also common to have async functions without await for various reasons.
+    // Disabled for now. It's too buggy.
+    // It fails to detect when try/catch is used, await inside blocks, etc.
+    // It's also common to have async functions without await for various reasons.
     // 'require-await': 'off',
     // '@typescript-eslint/require-await': 'error',
 
@@ -555,7 +576,8 @@ export default tseslint.config({
     ],
 
     // TODO: Reconsider enabling it again in 2023.
-    // NOTE: The rule was complete redone in typescript-eslint v3, so this config needs to be changed before this is enabled.
+    // NOTE: The rule was complete redone in typescript-eslint v3,
+    // so this config needs to be changed before this is enabled.
     // Disabled for now as it's too strict.
     // Relevant discussion: https://github.com/sindresorhus/refined-github/pull/2521#discussion_r343013852
     // '@typescript-eslint/strict-boolean-expressions': [
@@ -608,11 +630,13 @@ export default tseslint.config({
     'node/no-unsupported-features/es-syntax': 'off',
     'node/no-unsupported-features/es-builtins': 'off',
 
-    // Even though we already use `@typescript-eslint/ban-types`, `unicorn/no-null` is useful for catching literal usage.
+    // Even though we already use `@typescript-eslint/ban-types`,
+    // `unicorn/no-null` is useful for catching literal usage.
     // https://github.com/xojs/eslint-config-xo-typescript/issues/69
     // 'unicorn/no-null': 'off',
 
-    // The rule is buggy with TS and it's not needed as TS already enforces valid imports and references at compile-time.
+    // The rule is buggy with TS and it's not needed as TS already
+    // enforces valid imports and references at compile-time.
     'import/namespace': 'off',
 
     // TypeScript already does a better job at this.
