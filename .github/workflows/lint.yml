@@ -23,7 +23,7 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@969bd2663942d722d85b6a8626225850c2f7be4b
         with:
-          node-version-file: '.node-version'
+          node-version-file: ./node-version
           cache: pnpm
 
       - name: Install dependencies
