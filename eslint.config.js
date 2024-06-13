@@ -1,8 +1,7 @@
 // @ts-check
 
 import eslint from '@eslint/js';
-import tseslint from 'typescript-eslint';
-// import { getNamingConventionRule } from './.eslint/rules';
+import tseslint from '@typescript-eslint/eslint-plugin';
 
 export default tseslint.config({
   languageOptions: {
@@ -25,9 +24,11 @@ export default tseslint.config({
   ],
   extends: [
     eslint.configs.recommended,
-    ...tseslint.configs.recommended,
+    'plugin:@typescript-eslint/recommended',
   ],
   rules: {
+    'max-len': ['error', { code: 120 }],
+    'no-tabs': 'error',
     '@typescript-eslint/adjacent-overload-signatures': 'error',
     '@typescript-eslint/array-type': [
       'error',
@@ -157,31 +158,6 @@ export default tseslint.config({
         fixStyle: 'inline-type-imports',
       },
     ],
-    // Disabled because it's too annoying. Enable it when it's more mature, smarter, and more flexible.
-    // https://github.com/typescript-eslint/typescript-eslint/search?q=%22explicit-function-return-type%22&state=open&type=Issues
-    // '@typescript-eslint/explicit-function-return-type': [
-    // 	'error',
-    // 	{
-    // 		allowExpressions: true,
-    // 		allowTypedFunctionExpressions: true,
-    // 		allowHigherOrderFunctions: true,
-    // 		allowConciseArrowFunctionExpressionsStartingWithVoid: false,
-    // 		allowIIFE: true
-    // 	}
-    // ],
-
-    // TODO: This rule should be removed if/when we enable `@typescript-eslint/explicit-function-return-type`.
-    // Disabled for now as it has too many false-positives.
-    // https://github.com/typescript-eslint/typescript-eslint/search?q=%22explicit-module-boundary-types%22&state=open&type=Issues
-    // '@typescript-eslint/explicit-module-boundary-types': [
-    // 	'error',
-    // 	{
-    // 		allowTypedFunctionExpressions: true,
-    // 		allowHigherOrderFunctions: true,
-    // 		allowDirectConstAssertionInArrowFunctions: true,
-    // 		shouldTrackReferences: true
-    // 	}
-    // ],
     'func-call-spacing': 'off',
     '@typescript-eslint/func-call-spacing': [
       'error',
@@ -199,8 +175,6 @@ export default tseslint.config({
       'error',
       'always',
       {
-        // Workaround to allow class fields to not have lines between them.
-        // TODO: Get ESLint to add an option to ignore class fields.
         exceptAfterSingleLine: true,
       },
     ],
@@ -314,11 +288,11 @@ export default tseslint.config({
     // Disabled for now. This is a great rule. It's just that TypeScript is not good enough yet to not use `any` in many places.
     // For example: https://github.com/sindresorhus/refined-github/pull/2391#discussion_r318995182
     // '@typescript-eslint/no-explicit-any': [
-    // 	'error',
-    // 	{
-    // 		fixToUnknown: true,
-    // 		ignoreRestArgs: true
-    // 	}
+    //   'error',
+    //   {
+    //     fixToUnknown: true,
+    //     ignoreRestArgs: true
+    //   }
     // ],
 
     '@typescript-eslint/no-extra-non-null-assertion': 'error',
@@ -327,13 +301,13 @@ export default tseslint.config({
     // https://github.com/typescript-eslint/typescript-eslint/search?q=%22no-extra-parens%22&state=open&type=Issues
     'no-extra-parens': 'off',
     // '@typescript-eslint/no-extra-parens': [
-    // 	'error',
-    // 	'all',
-    // 	{
-    // 		conditionalAssign: false,
-    // 		nestedBinaryExpressions: false,
-    // 		ignoreJSX: 'multi-line'
-    // 	}
+    //   'error',
+    //   'all',
+    //   {
+    //     conditionalAssign: false,
+    //     nestedBinaryExpressions: false,
+    //     ignoreJSX: 'multi-line'
+    //   }
     // ],
 
     'no-extra-semi': 'off',
@@ -462,15 +436,15 @@ export default tseslint.config({
     'no-unused-vars': 'off',
     // NOTE: TypeScript already catches unused variables. Let us know if there's something this rule catches that TypeScript does not.
     // '@typescript-eslint/no-unused-vars': [
-    // 	'error',
-    // 	{
-    // 		vars: 'all',
-    // 		args: 'after-used',
-    // 		ignoreRestSiblings: true,
-    // 		argsIgnorePattern: /^_/.source,
-    // 		caughtErrors: 'all',
-    // 		caughtErrorsIgnorePattern: /^_$/.source
-    // 	}
+    //   'error',
+    //   {
+    //     vars: 'all',
+    //     args: 'after-used',
+    //     ignoreRestSiblings: true,
+    //     argsIgnorePattern: /^_/.source,
+    //     caughtErrors: 'all',
+    //     caughtErrorsIgnorePattern: /^_$/.source
+    //   }
     // ],
     'no-useless-constructor': 'off',
     '@typescript-eslint/no-useless-constructor': 'error',
@@ -519,11 +493,11 @@ export default tseslint.config({
     // TODO: Try to enable this again in 2023.
     // Disabled for now as it's too annoying and will cause too much churn. It also has bugs: https://github.com/typescript-eslint/typescript-eslint/search?q=%22prefer-readonly-parameter-types%22+is:issue&state=open&type=issues
     // '@typescript-eslint/prefer-readonly-parameter-types': [
-    // 	'error',
-    // 	{
-    // 		checkParameterProperties: true,
-    // 		ignoreInferredTypes: true
-    // 	}
+    //   'error',
+    //   {
+    //     checkParameterProperties: true,
+    //     ignoreInferredTypes: true
+    //   }
     // ],
     '@typescript-eslint/prefer-reduce-type-parameter': 'error',
     '@typescript-eslint/prefer-string-starts-ends-with': 'error',
@@ -585,11 +559,11 @@ export default tseslint.config({
     // Disabled for now as it's too strict.
     // Relevant discussion: https://github.com/sindresorhus/refined-github/pull/2521#discussion_r343013852
     // '@typescript-eslint/strict-boolean-expressions': [
-    // 	'error',
-    // 	{
-    // 		allowNullable: true,
-    // 		allowSafe: true
-    // 	}
+    //   'error',
+    //   {
+    //     allowNullable: true,
+    //     allowSafe: true
+    //   }
     // ],
 
     'default-case': 'off', // It conflicts with `@typescript-eslint/switch-exhaustiveness-check`. It would still be nice to have this rule for non-exhaustive switches though.
@@ -612,10 +586,10 @@ export default tseslint.config({
     // Disabled as it crashes on most code.
     // https://github.com/typescript-eslint/typescript-eslint/search?q=%22unbound-method%22&state=open&type=Issues
     // '@typescript-eslint/unbound-method': [
-    // 	'error',
-    // 	{
-    // 		ignoreStatic: true
-    // 	}
+    //   'error',
+    //   {
+    //     ignoreStatic: true
+    //   }
     // ],
 
     '@typescript-eslint/prefer-regexp-exec': 'error',
