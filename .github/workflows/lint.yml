@@ -27,7 +27,8 @@ jobs:
           cache: pnpm
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        run: npm install -g pnpm@7.18.2
+
 
       - name: Install dependencies
         run: pnpm install
