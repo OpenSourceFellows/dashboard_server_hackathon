@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version-file: 20.8.0
-          cache: pnpm
 
       - name: Install pnpm
         run: pnpm i
