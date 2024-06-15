@@ -31,8 +31,5 @@ jobs:
       - name: Verify pnpm installation
         run: pnpm --version
 
-      - name: Install dependencies
-        run: pnpm install
-
       - name: Run linter
         run: pnpm run lint:check
