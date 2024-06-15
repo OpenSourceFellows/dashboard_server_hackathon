@@ -26,7 +26,7 @@ jobs:
           node-version-file: '.node-version'
 
       - name: Install pnpm
-        run: pnpm i
+        run: npm install -g pnpm@9.3.0
       
       - name: Verify pnpm installation
         run: pnpm --version
