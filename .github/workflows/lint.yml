@@ -27,6 +27,9 @@ jobs:
 
       - name: Install pnpm
         run: npm install -g pnpm@9.3.0
+
+      - name: pnpm install with dependencies
+        run: pnpm install
       
       - name: Verify pnpm installation
         run: pnpm --version
