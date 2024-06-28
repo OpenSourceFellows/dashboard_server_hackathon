@@ -8,7 +8,7 @@
     "dev": "nodemon",
     "serve": "tsx src/app",
     "test": "pnpm jest",
-    "lint": "eslint . --fix",
+    "lint": "eslint .",
     "db:create": "sequelize db:create",
     "db:drop": "sequelize db:drop",
     "db:generate-migration": "sequelize migration:generate",
