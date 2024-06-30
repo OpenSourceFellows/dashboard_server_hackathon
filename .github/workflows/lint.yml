@@ -1,0 +1,38 @@
+name: Lint code
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+# This allows a subsequently queued workflow run to interrupt previous runs
+concurrency:
+  group: '${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}'
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v2
+
+      - name: Setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20.8.0'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@9.3.0
+
+      - name: pnpm install with dependencies
+        run: pnpm install
+      
+      - name: Verify pnpm installation
+        run: pnpm --version
+
+      - name: Run linter
+        run: pnpm run lint
