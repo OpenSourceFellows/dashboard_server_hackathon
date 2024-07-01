@@ -7,9 +7,9 @@ import { Table, Column, Model, DataType, Index } from 'sequelize-typescript';
   indexes: [
     {
       unique: true,
-      fields: ['email']
-    }
-  ]
+      fields: ['email'],
+    },
+  ],
 })
 
 class AdvocacyGroup extends Model {
@@ -23,7 +23,7 @@ class AdvocacyGroup extends Model {
   @Column({ type: DataType.STRING, field: 'main_contact', allowNull: false })
   declare mainContact: string;
 
-  @Index({unique: true})
+  @Index({ unique: true })
   @Column({ type: DataType.STRING, allowNull: false })
   declare email: string;
 
