@@ -32,7 +32,7 @@ module.exports = {
       email: {
         type: Sequelize.DataTypes.STRING,
         allowNull: false,
-        unique: true,
+        unique: true, // This also adds an index to the column, which will optimize searching by email.
       },
       password: {
         type: Sequelize.DataTypes.TEXT,
