@@ -8,9 +8,9 @@ import { Table, Column, Model, DataType, Index } from 'sequelize-typescript';
   indexes: [
     {
       unique: true,
-      fields: ['email']
-    }
-  ]
+      fields: ['email'],
+    },
+  ],
 })
 class Constituent extends Model {
   
