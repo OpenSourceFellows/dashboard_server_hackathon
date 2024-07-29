@@ -4,7 +4,7 @@ import ModelRegistry from '@db/models/model-registry.ts';
 
 function createSequelize(config: NodeJS.ProcessEnv) {
   return new Sequelize(
-    config.DB_NAME,
+    `${config.DB_NAME}_${config.NODE_ENV}`,
     config.DB_USER,
     config.DB_PASSWORD,
     {

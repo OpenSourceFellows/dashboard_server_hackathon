@@ -7,12 +7,15 @@
   "scripts": {
     "dev": "nodemon",
     "serve": "tsx src/app",
-    "test": "pnpm jest",
+    "test": "NODE_ENV=test pnpm jest",
     "lint": "eslint .",
     "db:create": "sequelize db:create",
+    "db:create:test": "NODE_ENV=test pnpm db:create",
     "db:drop": "sequelize db:drop",
-    "db:generate-migration": "sequelize migration:generate",
+    "db:drop:test": "NODE_ENV=test pnpm db:drop",
     "db:migrate": "sequelize db:migrate",
+    "db:migrate:test": "NODE_ENV=test pnpm db:migrate",
+    "db:generate-migration": "sequelize migration:generate",
     "db:undo-migration": "sequelize db:migrate:undo",
     "db:rollback-migrations": "sequelize db:migrate:undo:all"
   },
@@ -43,5 +46,6 @@
     "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.3",
     "sequelize-typescript": "^2.1.6"
-  }
+  },
+  "packageManager": "pnpm@9.6.0+sha512.38dc6fba8dba35b39340b9700112c2fe1e12f10b17134715a4aa98ccf7bb035e76fd981cf0bb384dfa98f8d6af5481c2bef2f4266a24bfa20c34eb7147ce0b5e"
 }

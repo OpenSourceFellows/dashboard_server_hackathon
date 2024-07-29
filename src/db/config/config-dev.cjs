@@ -9,7 +9,7 @@ const {
 } = process.env;
 
 module.exports = {
-  database: DB_NAME,
+  database: `${DB_NAME}_development`,
   username: DB_USER,
   password: DB_PASSWORD,
   host: DB_HOST,
