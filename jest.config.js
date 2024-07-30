@@ -3,7 +3,9 @@
 export default {
   preset: 'ts-jest',
   testEnvironment: 'node',
+  globalSetup: '<rootDir>/.jest/jest.global-setup.ts',
   setupFilesAfterEnv: ['<rootDir>/.jest/jest.setup.ts'],
+  globalTeardown: '<rootDir>/.jest/jest.global-teardown.ts',
   transform: {
     '^.+\\.ts?$': 'ts-jest',
   },
