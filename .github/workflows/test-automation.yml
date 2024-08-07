@@ -12,26 +12,22 @@ jobs:
       - name: Checkout repo code
         uses: actions/checkout@v4
       - name: Setup Docker
-        run: docker compose up -d
-        working-directory: .docker
+        run: start.sh
+        working-directory: scripts/
 
       - name: Setup Nodejs
         uses: actions/setup-node@v4
       
-
       - name: Setup pnpm with corepack
         run: corepack enable 
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install 
 
       - name: Run tests
-        run: pnpm run test
-        continue-on-error: true
+        run: pnpm test
+        continue-on-error: false
       
-
       - name: Shutdown Docker
-        run: docker compose down
-        working-directory: .docker
-
-     
+        run: stop.sh
+        working-directory: scripts/
