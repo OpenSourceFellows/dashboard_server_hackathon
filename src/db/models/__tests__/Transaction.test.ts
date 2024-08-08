@@ -4,6 +4,7 @@ import Constituent from '@db/models/Constituent.ts';
 describe('Transaction Model', () => {
   // Create a mock Constituent record
   let constituentId: number;
+  let newConstituentId: number;
 
   beforeAll( async () => {
     const constituent = new Constituent({
@@ -22,6 +23,23 @@ describe('Transaction Model', () => {
     await constituent.save();
 
     constituentId = constituent.id;
+
+    const newConstituent = new Constituent({
+      firstName: 'Daniel',
+      lastName: 'Etta',
+      email: 'ngolelawson7@gmail.com',
+      phone: '+237686625997',
+      addressLine1: 'Buea',
+      addressLine2: 'Limbe',
+      city: 'Limbe',
+      state: 'SWR',
+      zipCode: '00237',
+      password: 'password',
+    });
+    
+    await newConstituent.save();
+  
+    newConstituentId = newConstituent.id;
   });
 
 
@@ -33,15 +51,21 @@ describe('Transaction Model', () => {
   
   });
 
-  
-
-  test('should create a transaction successfully', async () => {
-    const transaction = await Transaction.create({
+  // Helper function to create a transaction
+  const createTransaction = async () => {
+    return Transaction.create({
       stripeId: 'stripe_test_id',
       amount: 100,
       statusId: 'completed',
       constituentId: constituentId,
     });
+  };
+
+  
+
+  test('should create a transaction successfully', async () => {
+
+    const transaction = await createTransaction();
 
     console.log('Created Transaction:', transaction.toJSON());
 
@@ -123,56 +147,58 @@ describe('Transaction Model', () => {
   });
 
   test('should update a transaction successfully', async () => {
-    const transaction = await Transaction.create({
-      stripeId: 'test_stripe_id',
-      amount: 123.45,
-      statusId: 'completed',
-      constituentId: constituentId,
-    });
-
-    transaction.amount = 200.00;
-    transaction.stripeId = 'new_test_stripe_id';
+    const transaction = await createTransaction();
+    transaction.amount = 200;
+    transaction.stripeId = 'new_stripe_test_id';
     transaction.statusId = 'pending';
-    transaction.constituentId = 2;
-    const updatedTransaction = await transaction.save();
+    transaction.constituentId = newConstituentId;
+    await transaction.save();
 
-    expect(updatedTransaction.amount).toBe(200.00);
-    expect(updatedTransaction.stripeId).toBe('new_test_stripe_id');
-    expect(updatedTransaction.statusId).toBe('pending');
-    expect(updatedTransaction.constituentId).toBe(2);
+    const transactionId: number = transaction.id as number;
+
+    const foundTransaction = await Transaction.findByPk(transactionId);
+
+    if (!foundTransaction) {
+      throw new Error('Transaction not found');
+    }
+
+    expect(foundTransaction.amount).toBe(200);
+    expect(foundTransaction.stripeId).toBe('new_stripe_test_id');
+    expect(foundTransaction.statusId).toBe('pending');
+    expect(foundTransaction.constituentId).toBe(newConstituentId);
+
+    await transaction.destroy();
   });
 
   test('should delete a transaction successfully', async () => {
-    const transaction = await Transaction.create({
-      stripeId: 'test_stripe_id',
-      amount: 123.45,
-      statusId: 'completed',
-      constituentId: constituentId,
-    });
+    const transaction = await createTransaction();
+    const transactionId = transaction.id as number;
 
     await transaction.destroy();
-    const foundTransaction = await Transaction.findByPk(transaction.id);
 
+    const foundTransaction = await Transaction.findByPk(transactionId);
     expect(foundTransaction).toBeNull();
   });
 
   test('should find transactions by various criteria', async () => {
-    await Transaction.create({
-      stripeId: 'test_stripe_id_1',
-      amount: 100.00,
-      statusId: 'completed1',
-      constituentId: 1,
-    });
-
-    await Transaction.create({
-      stripeId: 'test_stripe_id_2',
-      amount: 200.00,
-      statusId: 'completed2',
-      constituentId: 2,
-    });
-
-    const transactions = await Transaction.findAll({ where: { statusId: 'completed1' } });
+    await Transaction.bulkCreate([
+      {
+        stripeId: 'stripe_test_id_1',
+        amount: 100.00,
+        statusId: 'completed',
+        constituentId: constituentId,
+      },
+      {
+        stripeId: 'stripe_test_id_2',
+        amount: 200.00,
+        statusId: 'completed',
+        constituentId: newConstituentId,
+      },
+    ]);
+    
+    const transactions = await Transaction.findAll({ where: { stripeId: 'stripe_test_id_2' } });
+      
     expect(transactions.length).toBe(1);
-    expect(transactions[0].stripeId).toBe('test_stripe_id_1');
+    expect(transactions[0].amount).toBe(200);
   });
 });
