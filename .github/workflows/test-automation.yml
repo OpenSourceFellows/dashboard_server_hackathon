@@ -16,5 +16,8 @@ jobs:
       - name: Setup Docker
         run: docker compose -f .docker/docker-compose.yml up -d
 
+      - name: Install Dependencies
+        run: docker exec amplify_server pnpm test
+      
       - name: Run Tests
         run: docker exec amplify_server pnpm test
