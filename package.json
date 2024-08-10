@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "nodemon",
     "serve": "tsx src/app",
-    "test": "NODE_ENV=test pnpm exec jest",
+    "test": "NODE_ENV=test jest",
     "lint": "eslint .",
     "db:create": "sequelize db:create",
     "db:create:test": "NODE_ENV=test pnpm db:create",
