@@ -10,4 +10,6 @@ WORKDIR ${WORKDIR}
 # that they do not have to be re-installed when the image rebuilds
 ADD package.json ${WORKDIR}
 
+RUN pnpm install
+
 EXPOSE 5000
