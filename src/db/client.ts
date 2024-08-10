@@ -12,6 +12,7 @@ function createSequelize(config: NodeJS.ProcessEnv) {
       host: config.DB_HOST,
       port: parseInt(config.DB_PORT),
       models: ModelRegistry,
+      logging: enableDebugLogging(config.NODE_ENV),
     },
   );
 }
@@ -26,6 +27,11 @@ async function connectToDB(): Promise<Sequelize> {
 
 async function closeDbConnection(sequelize: Sequelize) {
   await sequelize.close();
+}
+
+function enableDebugLogging(node_env: string) {
+  // TODO: Add a proper logger. Make configurable based on a separate var?
+  return node_env === 'test' ? false : console.log;
 }
 
 export { connectToDB, closeDbConnection };

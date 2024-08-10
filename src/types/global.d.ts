@@ -5,7 +5,7 @@ declare global {
   // NodeJS.ProcessEnv interface to tailor it to our app.
   namespace NodeJS {
     interface ProcessEnv {
-      NODE_ENV: 'development' | 'staging' | 'production';
+      NODE_ENV: 'development' | 'test' | 'staging' | 'production';
       PORT: string;
       DB_USER: string;
       DB_PASSWORD: string;
