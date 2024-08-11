@@ -8,6 +8,9 @@ WORKDIR ${WORKDIR}
 
 # Adding package.json first will cache our dependencies so
 # that they do not have to be re-installed when the image rebuilds
-ADD package.json ${WORKDIR}
+ADD package.json   ${WORKDIR}
+ADD pnpm-lock.yaml ${WORKDIR}
+
+RUN pnpm install
 
 EXPOSE 5000
