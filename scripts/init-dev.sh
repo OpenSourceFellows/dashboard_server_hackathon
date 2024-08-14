@@ -13,5 +13,8 @@ while IFS="=" read -r key value; do
   esac
 done < "$filename"
 
-git config user.name "$username"
-git config user.email "$email"
+git config --global user.name "$username"
+git config --global user.email "$email"
+
+# sleep infinity so the container doesn't shut down
+sleep infinity
