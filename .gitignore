@@ -10,7 +10,7 @@ pnpm-debug.log*
 dist/
 
 # Local machine git config to pack with Docker image.
-git-info.txt
+git-config.txt
 
 # Possibly system-incompatable symlinks
 start

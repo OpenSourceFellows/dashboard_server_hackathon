@@ -1,2 +1,0 @@
-username=Glenn
-email=gpiludu@gmail.com
