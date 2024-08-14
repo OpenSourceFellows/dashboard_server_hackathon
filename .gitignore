@@ -9,6 +9,9 @@ pnpm-debug.log*
 # Build artifacts
 dist/
 
+# Local machine git config to pack with Docker image.
+git-info.txt
+
 # Possibly system-incompatable symlinks
 start
 stop

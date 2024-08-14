@@ -14,7 +14,7 @@ services:
       - type: bind
         source: "../"
         target: "/amplify_server"
-    command: sleep infinity
+    command: ["./scipts/git-setup.sh", "sleep infinity"] # Sleep infinity should be last so the container doesn't shut down
     networks: 
       - amplify_dev
     depends_on:
