@@ -16,9 +16,5 @@ RUN pnpm install
 
 # Set up git
 RUN apk add git
-COPY git-config.txt .
-
-# Anything that runs on container start
-# COPY scripts/init-dev.sh .
 
 EXPOSE 5000
