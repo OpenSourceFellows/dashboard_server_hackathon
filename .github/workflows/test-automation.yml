@@ -13,10 +13,13 @@ jobs:
       - name: Checkout repo code
         uses: actions/checkout@v4
 
+      - name: Create dummy git-config.txt
+        run: touch git-config.txt
+
       - name: Setup Docker
         run: docker compose -f .docker/docker-compose.yml up -d
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: docker exec amplify_server pnpm install
       
       - name: Run Tests

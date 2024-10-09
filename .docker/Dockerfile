@@ -11,6 +11,8 @@ WORKDIR ${WORKDIR}
 ADD package.json   ${WORKDIR}
 ADD pnpm-lock.yaml ${WORKDIR}
 
-RUN pnpm install
+# Set up git
+RUN apk add git
+ADD git-config.txt ${WORKDIR}
 
 EXPOSE 5000
