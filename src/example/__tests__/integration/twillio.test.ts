@@ -1,17 +1,17 @@
-import { sanitizeFullName } from "../../../routes/api/Twillio.ts";
+import { sanitizeFullName } from '../../../routes/api/Twillio.ts';
 
-describe("sanitizeFullName", () => {
-  it("should remove special characters and trim spaces", () => {
-    expect(sanitizeFullName("John! Doe@")).toBe("John Doe");
-    expect(sanitizeFullName("   John Doe   ")).toBe("John Doe");
-    expect(sanitizeFullName("Joh&^n D*oe ")).toBe("John Doe");
+describe('sanitizeFullName', () => {
+  it('should remove special characters and trim spaces', () => {
+    expect(sanitizeFullName('John! Doe@')).toBe('John Doe');
+    expect(sanitizeFullName('   John Doe   ')).toBe('John Doe');
+    expect(sanitizeFullName('Joh&^n D*oe ')).toBe('John Doe');
   });
 
-  it("should handle empty string input", () => {
-    expect(sanitizeFullName("")).toBe("");
+  it('should handle empty string input', () => {
+    expect(sanitizeFullName('')).toBe('');
   });
 
-  it("should keep only letters and spaces", () => {
-    expect(sanitizeFullName("  a-b-c")).toBe("abc");
+  it('should keep only letters and spaces', () => {
+    expect(sanitizeFullName('  a-b-c')).toBe('abc');
   });
 });
