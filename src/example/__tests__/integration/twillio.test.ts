@@ -1,4 +1,4 @@
-import { sanitizeFullName } from '../../../routes/api/Twillio.ts';
+import { sanitizeFullName } from '@routes/api/Twillio.ts';
 
 describe('sanitizeFullName', () => {
   it('should remove special characters and trim spaces', () => {

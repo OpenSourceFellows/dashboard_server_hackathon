@@ -12,6 +12,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@db/*": ["./src/db/*"],
+      "@routes/*": ["./src/routes/*"],
     },
 
     // For sequelize-typescript
