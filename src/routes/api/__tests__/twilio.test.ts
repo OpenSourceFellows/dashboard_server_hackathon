@@ -9,7 +9,6 @@ describe('Twilio placeholder test', () => {
   });
 });
 
-
 describe('sanitizeFullName', () => {
   it('should remove special characters and trim spaces', () => {
     expect(sanitizeFullName('John! Doe@')).toBe('John Doe');
