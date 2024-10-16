@@ -1,5 +1,3 @@
-// replace this code by your test suite
-
 import * as Twilio from 'twilio';
 import { sanitizeFullName } from '@routes/api/twilio.ts';
 
