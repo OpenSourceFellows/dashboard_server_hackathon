@@ -1,12 +1,6 @@
 import * as Twilio from 'twilio';
 import { sanitizeFullName } from '@routes/api/twilio.ts';
 
-describe('Twilio placeholder test', () => {
-  it('should import Twilio module without errors', () => {
-    expect(Twilio).toBeDefined();
-  });
-});
-
 describe('sanitizeFullName', () => {
   it('should remove special characters and trim spaces', () => {
     expect(sanitizeFullName('John! Doe@')).toBe('John Doe');
