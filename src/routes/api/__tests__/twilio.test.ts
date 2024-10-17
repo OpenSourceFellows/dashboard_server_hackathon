@@ -1,4 +1,3 @@
-import * as Twilio from 'twilio';
 import { sanitizeFullName } from '@routes/api/twilio.ts';
 
 describe('sanitizeFullName', () => {
