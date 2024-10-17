@@ -12,6 +12,7 @@ export default {
   moduleNameMapper: {
     '@/(.*)': '<rootDir>/src/$1',
     '@db/(.*)': '<rootDir>/src/db/$1',
+    '@routes/(.*)$': '<rootDir>/src/routes/$1',
   },
   transformIgnorePatterns: ['<rootDir>/node_modules/'],
   modulePathIgnorePatterns: ['<rootDir>/dist/'], // Ignore build artifacts
