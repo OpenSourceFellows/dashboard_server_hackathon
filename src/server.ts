@@ -4,8 +4,9 @@ import app from '@/app.ts';
 import { connectToDB } from '@db/client.ts';
 import shutdown from './shutdown.ts';
 
+let pool;
 try {
-  await connectToDB();
+  pool = await connectToDB();
 } catch (error) {
   console.error(error);
   throw error;
@@ -22,10 +23,10 @@ const server = app.listen(port, () => {
 // but also to prevent Jest from exiting with dangling app handles.
 process.on('SIGTERM', async () => {
   console.log('Received SIGTERM. Shutting down.');
-  await shutdown(server);
+  await shutdown(server, pool);
 });
 
 process.on('SIGINT', async () => {
   console.log('Received SIGINT. Shutting down.');
-  await shutdown(server);
+  await shutdown(server, pool);
 });
