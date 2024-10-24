@@ -22,11 +22,11 @@ const server = app.listen(port, () => {
 // This is important in not only our deployment environments,
 // but also to prevent Jest from exiting with dangling app handles.
 process.on('SIGTERM', async () => {
-  console.log('Received SIGTERM. Shutting down.');
+  console.log('Received SIGTERM. Starting shutdown routine.');
   await shutdown(server, pool);
 });
 
 process.on('SIGINT', async () => {
-  console.log('Received SIGINT. Shutting down.');
+  console.log('Received SIGINT. Starting shutdown routine.');
   await shutdown(server, pool);
 });

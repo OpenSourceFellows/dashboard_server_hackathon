@@ -5,6 +5,7 @@ import { closeDbConnection } from './db/client.ts';
 async function shutdown(server: http.Server, connectionPool: Sequelize) {
   try {
     await closeDbConnection(connectionPool);
+    console.log('DB connection was closed.');
   } catch (err) {
     console.error('DB connection was not closed cleanly.', err);
     process.exit(1);
@@ -16,6 +17,7 @@ async function shutdown(server: http.Server, connectionPool: Sequelize) {
       process.exit(1);
     }
 
+    console.log('Shutdown completed successfully.');
     process.exit(0);
   });
 }
