@@ -16,7 +16,7 @@ const ModelRegistry = [
   Transaction,
   LetterStatus,
   LetterType,
-  Letter
+  Letter,
 ];
 
 export default ModelRegistry;
