@@ -1,22 +1,10 @@
-import 'dotenv/config';
+// App bootstrapping
 import express from 'express';
-import { connectToDB } from '@db/client.ts';
+import Api from '@routes/api/api.ts';
 
 const app = express();
 
-try {
-  await connectToDB();
-} catch (error) {
-  console.error(error);
-  throw error;
-}
+// API endpoints
+app.use('/api', Api);
 
-const port = process.env.PORT;
-
-app.get('/', async (_req, res) => {
-  return res.status(200).json({ msg: 'yeah boi' }).end();
-});
-
-app.listen(port, () => {
-  console.log(`Listening on port ${port}`);
-});
+export default app;
