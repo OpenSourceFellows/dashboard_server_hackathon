@@ -14,8 +14,8 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'Transaction',
-          key: 'stripe_id'
+          model: 'transactions',
+          key: 'id'
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
@@ -25,7 +25,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'LetterType',
+          model: 'letter_type',
           key: 'id'
         },
         onUpdate: 'CASCADE',
@@ -36,7 +36,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'LetterStatus',
+          model: 'letter_status',
           key: 'id'
         },
         onUpdate: 'CASCADE',
@@ -47,7 +47,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'Constituent',
+          model: 'constituents',
           key: 'id'
         },
         onUpdate: 'CASCADE',

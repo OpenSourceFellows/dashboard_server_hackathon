@@ -7,9 +7,9 @@ import Constituent from '@db/models/Constituent.ts';
 import Transaction from '@db/models/Transaction.ts';
 import { LetterTemplate } from '@db/models/LetterTemplate.ts';
 import { Campaign } from '@db/models/Campaign.ts';
-import Letter from '@db/models/Letter.ts';
 import LetterStatus from '@db/models/LetterStatus.ts';
 import LetterType from '@db/models/LetterType.ts';
+import Letter from '@db/models/Letter.ts';
 
 const ModelRegistry = [
   Admin,
