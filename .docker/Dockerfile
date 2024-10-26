@@ -2,6 +2,7 @@ FROM node:20-alpine
 
 # This will install pnpm (https://nodejs.org/api/corepack.html)
 RUN corepack enable
+RUN corepack use pnpm@*
 
 ARG WORKDIR=/amplify_server
 WORKDIR ${WORKDIR}
