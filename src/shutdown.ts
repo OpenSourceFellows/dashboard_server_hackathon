@@ -1,23 +1,24 @@
 import type http from 'http';
 import { type Sequelize } from 'sequelize-typescript';
-import { closeDbConnection } from './db/client.ts';
+import { closeDbConnection } from '@db/client.ts';
+import { Logger } from '@logger';
 
 async function shutdown(server: http.Server, connectionPool: Sequelize) {
   try {
     await closeDbConnection(connectionPool);
-    console.log('DB connection was closed.');
+    Logger.info('DB connection was closed.');
   } catch (err) {
-    console.error('DB connection was not closed cleanly.', err);
+    Logger.info('DB connection was not closed cleanly.', err);
     process.exit(1);
   }
 
   server.close((err) => {
     if (err) {
-      console.error('An error occurred during shutdown', err);
+      Logger.info('An error occurred during shutdown', err);
       process.exit(1);
     }
 
-    console.log('Shutdown completed successfully.');
+    Logger.info('Shutdown completed successfully.');
     process.exit(0);
   });
 }
