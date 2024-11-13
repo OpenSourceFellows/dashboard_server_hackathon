@@ -2,11 +2,11 @@
 // before they can be used in the app. They get associated with
 // the Sequelize instance on its creation.
 import Admin from '@db/models/Admin.ts';
-import AdvocacyGroup from '@db/models/AdvocacyGroup.ts';
+import { AdvocacyGroup } from '@db/models/AdvocacyGroup.ts';
 import Constituent from '@db/models/Constituent.ts';
 import Transaction from '@db/models/Transaction.ts';
-import LetterTemplate from '@db/models/LetterTemplate.ts';
-import Campaign from '@db/models/Campaign.ts';
+import { LetterTemplate } from '@db/models/LetterTemplate.ts';
+import { Campaign } from '@db/models/Campaign.ts';
 
 const ModelRegistry = [
   Admin,

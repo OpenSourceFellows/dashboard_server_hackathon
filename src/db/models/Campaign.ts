@@ -5,8 +5,8 @@ import {
   Model,
   Table,
 } from 'sequelize-typescript';
-import LetterTemplate from '@db/models/LetterTemplate.ts';
-import AdvocacyGroup from '@db/models/AdvocacyGroup.ts';
+import { LetterTemplate } from '@db/models/LetterTemplate.ts';
+import { AdvocacyGroup } from '@db/models/AdvocacyGroup.ts';
 
 @Table({
   tableName: 'campaigns',
@@ -36,18 +36,18 @@ class Campaign extends Model {
   @ForeignKey(() => LetterTemplate)
   @Column({
     type: DataType.INTEGER,
-    allowNull: true,
+    allowNull: false,
     field: 'letter_template_id',
   })
-  declare letterTemplateId?: number;
+  declare letterTemplateId: number;
 
   @ForeignKey(() => AdvocacyGroup)
   @Column({
     type: DataType.INTEGER,
-    allowNull: true,
+    allowNull: false,
     field: 'advocacy_group_id',
   })
-  declare advocacyGroupId?: number;
+  declare advocacyGroupId: number;
 }
 
-export default Campaign;
+export { Campaign };

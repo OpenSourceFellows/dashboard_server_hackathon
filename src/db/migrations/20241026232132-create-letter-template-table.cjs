@@ -8,11 +8,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-      },
-      campaignId: {
-        field: 'campaign_id',
-        type: Sequelize.INTEGER,
-        allowNull: true,
+        allowNull: false,
       },
       name: {
         type: Sequelize.STRING(100),
@@ -24,7 +20,7 @@ module.exports = {
       },
       html: {
         type: Sequelize.TEXT,
-        allowNull: true,
+        allowNull: false,
       },
       mergeVariables: {
         field: 'merge_variables',

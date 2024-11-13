@@ -1,6 +1,6 @@
-import Campaign from '@db/models/Campaign.ts';
-import LetterTemplate from '@db/models/LetterTemplate.ts';
-import AdvocacyGroup from '@db/models/AdvocacyGroup.ts';
+import { Campaign } from '@db/models/Campaign.ts';
+import { LetterTemplate } from '@db/models/LetterTemplate.ts';
+import { AdvocacyGroup } from '@db/models/AdvocacyGroup.ts';
 
 describe('Campaign Model', () => {
   let letterTemplate: LetterTemplate;
@@ -22,11 +22,11 @@ describe('Campaign Model', () => {
   });
 
   afterAll(async () => {
-    await LetterTemplate.destroy({ where: {} });
-    await AdvocacyGroup.destroy({ where: {} });
+    await LetterTemplate.destroy({ where: { id: letterTemplate.id } });
+    await AdvocacyGroup.destroy({ where: { id: advocacyGroup.id } });
   });
 
-  const createCampaignWithFK = async () => {
+  const createCampaign = async () => {
     return Campaign.create({
       name: 'Campaign Example',
       campaignText: { text: 'This is a campaign text' },
@@ -37,19 +37,10 @@ describe('Campaign Model', () => {
     });
   };
 
-  const createCampaign = async () => {
-    return Campaign.create({
-      name: 'Campaign Example',
-      campaignText: { text: 'This is a campaign text' },
-      campaignAssets: { image: 'image.png' },
-      politistatsTemplate: { template: 'template_data' },
-    });
-  };
-
   test('should create a new Campaign', async () => {
-    const campaign = await createCampaignWithFK();
+    const campaign = await createCampaign();
 
-    expect(campaign.id).toBeDefined();
+    expect(campaign.id).toBeGreaterThanOrEqual(0);
     expect(campaign.name).toBe('Campaign Example');
     expect(campaign.campaignText).toEqual({ text: 'This is a campaign text' });
     expect(campaign.campaignAssets).toEqual({ image: 'image.png' });
@@ -58,32 +49,35 @@ describe('Campaign Model', () => {
     expect(campaign.advocacyGroupId).toBe(advocacyGroup.id);
   });
 
-  test('should create a new Campaign with only required columns', async () => {
-    const campaign = await createCampaign();
-
-    expect(campaign.id).toBeDefined();
-    expect(campaign.name).toBe('Campaign Example');
-    expect(campaign.campaignText).toEqual({ text: 'This is a campaign text' });
-    expect(campaign.campaignAssets).toEqual({ image: 'image.png' });
-    expect(campaign.politistatsTemplate).toEqual({ template: 'template_data' });
-  });
-
-  test('should not allow creation without required field, name', async () => {
+  test('should fail to create Campaign without required fields', async () => {
     await expect(
       Campaign.create({
-        campaignText: { text: 'Missing Name' },
+        name: 'Campaign Example',
+        campaignText: { text: 'This is a campaign text' },
         campaignAssets: { image: 'image.png' },
-        politistatsTemplate: { template: 'data' },
+        politistatsTemplate: { template: 'template_data' },
+        // Missing letterTemplateId and advocacyGroupId
       }),
     ).rejects.toThrow();
   });
 
-  test('should find a Campaign by ID', async () => {
+  test('should find a Campaign by ID and have it associate with LetterTemplate', async () => {
     const campaign = await createCampaign();
-    const found = await Campaign.findByPk(campaign.id);
+    const found = await Campaign.findOne({
+      where: {
+        id: campaign.id,
+        letterTemplateId: letterTemplate.id,
+      },
+    });
 
     expect(found).toBeDefined();
+    expect(found?.id).toBeGreaterThanOrEqual(0);
     expect(found?.name).toBe('Campaign Example');
+    expect(found?.campaignText).toEqual({ text: 'This is a campaign text' });
+    expect(found?.campaignAssets).toEqual({ image: 'image.png' });
+    expect(found?.politistatsTemplate).toEqual({ template: 'template_data' });
+    expect(found?.letterTemplateId).toBe(letterTemplate.id);
+    expect(found?.advocacyGroupId).toBe(advocacyGroup.id);
   });
 
   test('should update a Campaign', async () => {

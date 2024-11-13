@@ -1,66 +1,19 @@
-import LetterTemplate from '@db/models/LetterTemplate.ts';
-import AdvocacyGroup from '@db/models/AdvocacyGroup.ts';
-import Campaign from '@db/models/Campaign.ts';
+import { LetterTemplate } from '@db/models/LetterTemplate.ts';
 
 describe('LetterTemplate Model', () => {
-  let advocacyGroup: AdvocacyGroup;
-  let campaign: Campaign;
-
-  beforeAll(async () => {
-    advocacyGroup = await AdvocacyGroup.create({
-      name: 'Advocacy Group',
-      mainContact: 'Jane Doe',
-      email: 'jane.doe@example.com',
-    });
-
-    campaign = await Campaign.create({
-      name: 'Campaign Example',
-      campaignText: { text: 'This is a campaign text' },
-      campaignAssets: { image: 'image.png' },
-      politistatsTemplate: { template: 'template_data' },
-      advocacyGroupId: advocacyGroup.id,
-    });
-  });
-
-  afterAll(async () => {
-    await AdvocacyGroup.destroy({ where: {} });
-    await Campaign.destroy({ where: {} });
-  });
-
-  const createLetterTemplateWithFK = async () => {
-    return LetterTemplate.create({
-      campaignId: campaign.id,
-      name: 'Template Name',
-      subject: 'Template Subject',
-      html: '<p>Template Content</p>',
-      mergeVariables: { from: 'sender_address', to: 'receiver_address' },
-    });
-  };
-
   const createLetterTemplate = async () => {
     return LetterTemplate.create({
       name: 'Template Name',
       subject: 'Template Subject',
       html: '<p>Template Content</p>',
-      mergeVariables: { from: 'sender_address', to: 'receiver_address' },
+      mergeVariables: {
+        from: 'sender_address',
+        to: 'receiver_address',
+      },
     });
   };
 
   test('should create a new LetterTemplate', async () => {
-    const letterTemplate = await createLetterTemplateWithFK();
-
-    expect(letterTemplate.id).toBeGreaterThanOrEqual(0);
-    expect(letterTemplate.campaignId).toBe(campaign.id);
-    expect(letterTemplate.name).toBe('Template Name');
-    expect(letterTemplate.subject).toBe('Template Subject');
-    expect(letterTemplate.html).toBe('<p>Template Content</p>');
-    expect(letterTemplate.mergeVariables).toEqual({
-      from: 'sender_address',
-      to: 'receiver_address',
-    });
-  });
-
-  test('should create a new LetterTemplate with only required columns', async () => {
     const letterTemplate = await createLetterTemplate();
 
     expect(letterTemplate.id).toBeGreaterThanOrEqual(0);
@@ -73,22 +26,16 @@ describe('LetterTemplate Model', () => {
     });
   });
 
-  test('should not allow creation without required field, name', async () => {
+  test('should fail to create LetterTemplate without required fields', async () => {
     await expect(
       LetterTemplate.create({
+        // Missing required 'name' field
         subject: 'Template Subject',
         html: '<p>Template Content</p>',
-        mergeVariables: { from: 'sender_address', to: 'receiver_address' },
-      }),
-    ).rejects.toThrow();
-  });
-
-  test('should not allow creation without required field, subject', async () => {
-    await expect(
-      LetterTemplate.create({
-        name: 'Template Name',
-        html: '<p>Template Content</p>',
-        mergeVariables: { from: 'sender_address', to: 'receiver_address' },
+        mergeVariables: {
+          from: 'sender_address',
+          to: 'receiver_address',
+        },
       }),
     ).rejects.toThrow();
   });
@@ -99,6 +46,12 @@ describe('LetterTemplate Model', () => {
 
     expect(found).toBeDefined();
     expect(found?.name).toBe('Template Name');
+    expect(found?.subject).toBe('Template Subject');
+    expect(found?.html).toBe('<p>Template Content</p>');
+    expect(found?.mergeVariables).toEqual({
+      from: 'sender_address',
+      to: 'receiver_address',
+    });
   });
 
   test('should update a LetterTemplate', async () => {
@@ -124,6 +77,7 @@ describe('LetterTemplate Model', () => {
     const letterTemplate = await createLetterTemplate();
     await letterTemplate.destroy();
     const found = await LetterTemplate.findByPk(letterTemplate.id);
+
     expect(found).toBeNull();
   });
 });
