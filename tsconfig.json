@@ -12,7 +12,9 @@
     "paths": {
       "@/*": ["./src/*"],
       "@db/*": ["./src/db/*"],
+      "@lib/*": ["./src/lib/*"],
       "@routes/*": ["./src/routes/*"],
+      "@logger": ["./src/lib/logger/winston.ts"]
     },
 
     // For sequelize-typescript

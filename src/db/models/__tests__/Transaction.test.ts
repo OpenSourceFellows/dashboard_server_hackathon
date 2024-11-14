@@ -67,8 +67,6 @@ describe('Transaction Model', () => {
 
     const transaction = await createTransaction();
 
-    console.log('Created Transaction:', transaction.toJSON());
-
     expect(transaction).toBeDefined();
     expect(transaction.stripeId).toBe('stripe_test_id');
     expect(transaction.amount).toBe(100);
