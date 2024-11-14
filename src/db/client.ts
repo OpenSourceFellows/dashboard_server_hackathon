@@ -13,7 +13,7 @@ function enableDebugLogging(loggingEnabled: string): false | ((sql: string, timi
   return false;
 }
 
-function createSequelize(config: NodeJS.ProcessEnv): Sequelize {
+function createSequelize(config: NodeJS.ProcessEnv) {
   return new Sequelize(
     `${config.DB_NAME}_${config.NODE_ENV}`,
     config.DB_USER,
