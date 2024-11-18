@@ -1,28 +1,28 @@
 services:
-  grant_seeker_server:
-    container_name: "grant_seeker_server"
+  amplify_server:
+    container_name: "amplify_server"
     build:
       context: ../
       dockerfile: .docker/Dockerfile
     environment:
-      - DB_HOST=grant_seeker_db
+      - DB_HOST=amplify_db
     ports: 
-      - 6000:6000
+      - 5000:5000
     volumes:
       - type: bind
         source: "../"
-        target: "/grant_seeker_server"
+        target: "/amplify_server"
     command: ["sh",  "./scripts/init-dev.sh"]
     networks: 
-      - grant_seeker_dev
+      - amplify_dev
     depends_on:
-      - grant_seeker_db
+      - amplify_db
 
-  grant_seeker_db:
-    container_name: "grant_seeker_db"
+  amplify_db:
+    container_name: "amplify_db"
     image: postgres:latest
     volumes:
-      - grant_seeker_pg:/var/lib/postgresql/data
+      - amplify_pg:/var/lib/postgresql/data
     environment:
       - POSTGRES_USER=postgres
       - PGUSER=postgres # Needed for healthcheck command
@@ -31,9 +31,9 @@ services:
     expose:
       - 5432
     ports:
-      - 5434:5432
+      - 5432:5432
     networks:
-      - grant_seeker_dev
+      - amplify_dev
     healthcheck:
       test: ["CMD", "pg_isready"]
       interval: 1m30s
@@ -42,7 +42,7 @@ services:
       start_period: 30s
 
 volumes:
-  grant_seeker_pg:
+  amplify_pg:
 
 networks:
-  grant_seeker_dev:
+  amplify_dev:
