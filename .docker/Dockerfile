@@ -4,7 +4,7 @@ FROM node:20-alpine
 RUN corepack enable
 RUN corepack use pnpm@*
 
-ARG WORKDIR=/grant_seeker_server
+ARG WORKDIR=/amplify_server
 WORKDIR ${WORKDIR}
 
 # Adding package.json first will cache our dependencies so
@@ -12,4 +12,8 @@ WORKDIR ${WORKDIR}
 ADD package.json   ${WORKDIR}
 ADD pnpm-lock.yaml ${WORKDIR}
 
-EXPOSE 6000
+# Set up git
+RUN apk add git
+ADD git-config.txt ${WORKDIR}
+
+EXPOSE 5000
