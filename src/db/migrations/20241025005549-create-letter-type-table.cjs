@@ -3,13 +3,13 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    return queryInterface.createTable('letter_type', {
+    return queryInterface.createTable('letter_types', {
       id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true
       },
-      type: {
+      types: {
         type: Sequelize.ENUM('SNAIL_MAIL', 'EMAIL'),
         allowNull: false
       },
@@ -27,6 +27,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    return queryInterface.dropTable('letter_type');
+    return queryInterface.dropTable('letter_types');
   }
 };
