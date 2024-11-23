@@ -3,7 +3,7 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    return queryInterface.createTable('letter', {
+    return queryInterface.createTable('letters', {
       id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
@@ -76,6 +76,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    return queryInterface.dropTable('letter');
+    return queryInterface.dropTable('letters');
   }
 };
