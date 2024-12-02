@@ -1,14 +1,13 @@
-import AdvocacyGroup from '../AdvocacyGroup.ts';
+import { AdvocacyGroup } from '@db/models/AdvocacyGroup.ts';
 
 describe('AdvocacyGroup Model', () => {
-
   it('tests creation of model instance of Advocacy Group', async () => {
     const advocacyGroup = await AdvocacyGroup.create({
       name: 'Green Team',
       mainContact: 'John Doe',
       email: 'gogreen@gmail.com',
     });
-	
+
     expect(advocacyGroup).toBeInstanceOf(AdvocacyGroup);
     expect(advocacyGroup.id).toBeDefined();
     expect(advocacyGroup.name).toBe('Green Team');

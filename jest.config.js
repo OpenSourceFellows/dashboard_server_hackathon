@@ -14,7 +14,9 @@ export default {
   moduleNameMapper: {
     '@/(.*)': '<rootDir>/src/$1',
     '@db/(.*)': '<rootDir>/src/db/$1',
+    '@lib/(.*)': '<rootDir>/src/lib/$1',
     '@routes/(.*)$': '<rootDir>/src/routes/$1',
+    '@logger': '<rootDir>/src/lib/logger/winston.ts',
   },
   transformIgnorePatterns: ['<rootDir>/node_modules/'],
   modulePathIgnorePatterns: ['<rootDir>/dist/'], // Ignore build artifacts

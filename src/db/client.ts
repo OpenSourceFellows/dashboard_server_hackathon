@@ -1,14 +1,19 @@
 import 'dotenv/config';
 import { Sequelize } from 'sequelize-typescript';
 import ModelRegistry from '@db/models/model-registry.ts';
+import { Logger } from '@logger';
 
-function enableDebugLogging(loggingEnabled: string) {
-  if (loggingEnabled == 'true') return console.log;
+function debugLogger(sql: string, timing?: number): void {
+  Logger.debug(sql, timing);
+}
+
+function enableDebugLogging(loggingEnabled: string): false | ((sql: string, timing?: number) => void) {
+  if (loggingEnabled == 'true') return debugLogger;
 
   return false;
 }
 
-function createSequelize(config: NodeJS.ProcessEnv) {
+function createSequelize(config: NodeJS.ProcessEnv): Sequelize {
   return new Sequelize(
     `${config.DB_NAME}_${config.NODE_ENV}`,
     config.DB_USER,
