@@ -1,7 +1,7 @@
 import { Table, Column, Model, DataType } from 'sequelize-typescript';
 
 @Table({
-  tableName: 'letter_type',
+  tableName: 'letter_types',
   createdAt: 'created_at',
   updatedAt: 'updated_at',
 })
