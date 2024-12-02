@@ -36,7 +36,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'letter_status',
+          model: 'letter_statuses',
           key: 'id'
         },
         onUpdate: 'CASCADE',
