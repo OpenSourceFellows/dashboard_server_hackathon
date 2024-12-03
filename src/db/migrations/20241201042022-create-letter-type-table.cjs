@@ -3,14 +3,17 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
+    const LetterTypeEnum = ['SNAIL_MAIL', 'EMAIL'];
+
     return queryInterface.createTable('letter_types', {
       id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true
       },
-      types: {
-        type: Sequelize.ENUM('SNAIL_MAIL', 'EMAIL'),
+      type: {
+        type: Sequelize.ENUM,
+        values: Object.values(LetterTypeEnum),
         allowNull: false
       },
       createdAt: {

@@ -1,7 +1,13 @@
 import { Table, Column, Model, DataType } from 'sequelize-typescript';
 
+enum LetterStatusEnum {
+  SENT = 'SENT',
+  UNSENT = 'UNSENT',
+  UNDELIVERABLE = 'UNDELIVERABLE',
+}
+
 @Table({
-  tableName: 'letter_status',
+  tableName: 'letter_statuses',
   createdAt: 'created_at',
   updatedAt: 'updated_at',
 })
@@ -10,10 +16,11 @@ class LetterStatus extends Model {
   declare id: number;
 
   @Column({
-    type: DataType.ENUM('SENT', 'UNSENT', 'UNDELIVERABLE'),
+    type: DataType.ENUM,
+    values: Object.values(LetterStatusEnum),
     allowNull: false,
   })
-  declare status: string;
+  declare status: LetterStatusEnum;
 }
 
-export default LetterStatus;
+export { LetterStatus, LetterStatusEnum };

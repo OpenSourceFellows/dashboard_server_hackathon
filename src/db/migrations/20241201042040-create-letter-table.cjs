@@ -9,6 +9,17 @@ module.exports = {
         primaryKey: true,
         autoIncrement: true
       },
+      campaignId: {
+        field: 'campaign_id',
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: 'campaigns',
+          key: 'id'
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE'
+      },
       transactionId: {
         field: 'transaction_id',
         type: Sequelize.INTEGER,
@@ -20,12 +31,23 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
+      constituentId: {
+        field: 'constituent_id',
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: {
+          model: 'constituents',
+          key: 'id'
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE'
+      },
       letterTypeId: {
         field: 'letter_type_id',
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'letter_type',
+          model: 'letter_types',
           key: 'id'
         },
         onUpdate: 'CASCADE',
@@ -36,18 +58,7 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'letter_status',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
-      },
-      constituentId: {
-        field: 'constituent_id',
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'constituents',
+          model: 'letter_statuses',
           key: 'id'
         },
         onUpdate: 'CASCADE',

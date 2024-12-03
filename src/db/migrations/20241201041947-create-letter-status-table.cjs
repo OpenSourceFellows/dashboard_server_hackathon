@@ -3,14 +3,17 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
+    const LetterStatusEnum = ['SENT', 'UNSENT', 'UNDELIVERABLE'];
+
     return queryInterface.createTable('letter_statuses', {
       id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true
       },
-      statuses: {
-        type: Sequelize.ENUM('SENT', 'UNSENT', 'UNDELIVERABLE'),
+      status: {
+        type: Sequelize.ENUM,
+        values: Object.values(LetterStatusEnum),
         allowNull: false
       },
       createdAt: {

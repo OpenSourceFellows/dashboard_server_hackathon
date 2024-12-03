@@ -1,7 +1,12 @@
 import { Table, Column, Model, DataType } from 'sequelize-typescript';
 
+enum LetterTypeEnum {
+  SNAIL_MAIL = 'SNAIL_MAIL',
+  EMAIL = 'EMAIL',
+}
+
 @Table({
-  tableName: 'letter_type',
+  tableName: 'letter_types',
   createdAt: 'created_at',
   updatedAt: 'updated_at',
 })
@@ -10,10 +15,11 @@ class LetterType extends Model {
   declare id: number;
 
   @Column({
-    type: DataType.ENUM('SNAIL_MAIL', 'EMAIL'),
+    type: DataType.ENUM,
+    values: Object.values(LetterTypeEnum),
     allowNull: false,
   })
-  declare type: string;
+  declare type: LetterTypeEnum;
 }
 
-export default LetterType;
+export { LetterType, LetterTypeEnum };
