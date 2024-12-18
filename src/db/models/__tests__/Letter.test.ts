@@ -1,9 +1,7 @@
 import { Campaign } from '@db/models/Campaign.ts';
 import Constituent from '@db/models/Constituent.ts';
 import Transaction from '@db/models/Transaction.ts';
-import { LetterType, LetterTypeEnum } from '@db/models/LetterType.ts';
-import { LetterStatus, LetterStatusEnum } from '@db/models/LetterStatus.ts';
-import { Letter } from '@db/models/Letter.ts';
+import { Letter, LetterStatusEnum, LetterTypeEnum } from '@db/models/Letter.ts';
 import { LetterTemplate } from '@db/models/LetterTemplate.ts';
 import { AdvocacyGroup } from '@db/models/AdvocacyGroup.ts';
 
@@ -13,8 +11,6 @@ describe('Letter Model', () => {
   let campaign: Campaign;
   let constituent: Constituent;
   let transaction: Transaction;
-  let letterType: LetterType;
-  let letterStatus: LetterStatus;
 
   beforeAll(async () => {
     letterTemplate = await LetterTemplate.create({
@@ -60,19 +56,9 @@ describe('Letter Model', () => {
       statusId: 'SUCEEDED',
       constituentId: constituent.id,
     });
-
-    letterType = await LetterType.create({
-      type: LetterTypeEnum.EMAIL,
-    });
-
-    letterStatus = await LetterStatus.create({
-      status: LetterStatusEnum.SENT,
-    });
   });
 
   afterAll(async () => {
-    await LetterType.destroy({ where: { id: letterType.id } });
-    await LetterStatus.destroy({ where: { id: letterStatus.id } });
     await Constituent.destroy({ where: { id: constituent.id } });
     await Transaction.destroy({ where: { id: transaction.id as number } });
     await LetterTemplate.destroy({ where: { id: letterTemplate.id } });
@@ -85,8 +71,8 @@ describe('Letter Model', () => {
       campaignId: campaign.id,
       transactionId: transaction.id as number,
       constituentId: constituent.id,
-      letterTypeId: letterType.id,
-      letterStatusId: letterStatus.id,
+      letterStatus: LetterStatusEnum.SENT,
+      letterType: LetterTypeEnum.EMAIL,
       html: '<p>Hello, World!</p>',
       mergeVariables: { firstName: 'John', lastName: 'Doe' },
     });
@@ -99,8 +85,8 @@ describe('Letter Model', () => {
     expect(letter.campaignId).toBe(campaign.id);
     expect(letter.transactionId).toBe(transaction.id);
     expect(letter.constituentId).toBe(constituent.id);
-    expect(letter.letterTypeId).toBe(letterType.id);
-    expect(letter.letterStatusId).toBe(letterStatus.id);
+    expect(letter.letterStatus).toBe(LetterStatusEnum.SENT);
+    expect(letter.letterType).toBe(LetterTypeEnum.EMAIL);
     expect(letter.html).toBe('<p>Hello, World!</p>');
     expect(letter.mergeVariables).toEqual({
       firstName: 'John',
@@ -114,6 +100,8 @@ describe('Letter Model', () => {
 
     expect(found).toBeDefined();
     expect(found).not.toBeNull();
+    expect(found?.letterStatus).toBe(LetterStatusEnum.SENT);
+    expect(found?.letterType).toBe(LetterTypeEnum.EMAIL);
     expect(found?.html).toBe('<p>Hello, World!</p>');
     expect(found?.mergeVariables).toEqual({
       firstName: 'John',
@@ -124,11 +112,15 @@ describe('Letter Model', () => {
   test('should update a Letter', async () => {
     const letter = await createLetter();
     await letter.update({
+      letterStatus: LetterStatusEnum.UNSENT,
+      letterType: LetterTypeEnum.SNAIL_MAIL,
       html: '<p>Goodbye World.</p>',
       mergeVariables: { firstName: 'Jane', lastName: 'Buck' },
     });
     const updated = await Letter.findByPk(letter.id);
 
+    expect(updated?.letterStatus).toBe(LetterStatusEnum.UNSENT);
+    expect(updated?.letterType).toBe(LetterTypeEnum.SNAIL_MAIL);
     expect(updated?.html).toBe('<p>Goodbye World.</p>');
     expect(updated?.mergeVariables).toEqual({
       firstName: 'Jane',
@@ -142,36 +134,62 @@ describe('Letter Model', () => {
         // Missing Campaign key
         transactionId: transaction.id as number,
         constituentId: constituent.id,
-        letterTypeId: letterType.id,
-        letterStatusId: letterStatus.id,
+        letterStatus: LetterStatusEnum.SENT,
+        letterType: LetterTypeEnum.EMAIL,
+        html: '<p>Missing required Campaign Value</p>',
+        mergeVariables: { firstName: 'Missing', lastName: 'FK' },
+      }),
+    ).rejects.toThrow();
+  });
+  test('should not allow creation with missing foreign key transaction id', async () => {
+    await expect(
+      Letter.create({
+        campaignId: campaign.id,
+        // Missing Transaction key
+        constituentId: constituent.id,
+        letterStatus: LetterStatusEnum.SENT,
+        letterType: LetterTypeEnum.EMAIL,
+        html: '<p>Missing required Campaign Value</p>',
+        mergeVariables: { firstName: 'Missing', lastName: 'FK' },
+      }),
+    ).rejects.toThrow();
+  });
+  test('should not allow creation with missing foreign key constituent id', async () => {
+    await expect(
+      Letter.create({
+        campaignId: campaign.id,
+        transactionId: transaction.id as number,
+        // Missing Constituent key
+        letterStatus: LetterStatusEnum.SENT,
+        letterType: LetterTypeEnum.EMAIL,
         html: '<p>Missing required Campaign Value</p>',
         mergeVariables: { firstName: 'Missing', lastName: 'FK' },
       }),
     ).rejects.toThrow();
   });
 
-  test('should not allow creation with missing foreign key letter type id', async () => {
+  test('should not allow creation with required value letter status', async () => {
     await expect(
       Letter.create({
         campaignId: campaign.id,
         transactionId: transaction.id as number,
         constituentId: constituent.id,
-        // Missing Letter Type key
-        letterStatusId: letterStatus.id,
+        // Missing Letter Status
+        letterType: LetterTypeEnum.EMAIL,
         html: '<p>Missing required Letter Type Value</p>',
         mergeVariables: { firstName: 'Missing', lastName: 'FK' },
       }),
     ).rejects.toThrow();
   });
 
-  test('should not allow creation with missing foreign key letter status id', async () => {
+  test('should not allow creation with missing value letter type', async () => {
     await expect(
       Letter.create({
         campaignId: campaign.id,
         transactionId: transaction.id as number,
         constituentId: constituent.id,
-        letterTypeId: letterType.id,
-        // Missing Letter Status key
+        letterStatus: LetterStatusEnum.SENT,
+        // Missing Letter Type
         html: '<p>Missing required Letter Status Value</p>',
         mergeVariables: { firstName: 'Missing', lastName: 'FK' },
       }),

@@ -8,8 +8,17 @@ import {
 import { Campaign } from '@db/models/Campaign.ts';
 import Transaction from '@db/models/Transaction.ts';
 import Constituent from '@db/models/Constituent.ts';
-import { LetterType } from '@db/models/LetterType.ts';
-import { LetterStatus } from '@db/models/LetterStatus.ts';
+
+enum LetterStatusEnum {
+  SENT = 'SENT',
+  UNSENT = 'UNSENT',
+  UNDELIVERABLE = 'UNDELIVERABLE',
+}
+
+enum LetterTypeEnum {
+  SNAIL_MAIL = 'SNAIL_MAIL',
+  EMAIL = 'EMAIL',
+}
 
 @Table({
   tableName: 'letters',
@@ -32,17 +41,21 @@ class Letter extends Model {
   @Column({ type: DataType.INTEGER, allowNull: false, field: 'constituent_id' })
   declare constituentId: number;
 
-  @ForeignKey(() => LetterType)
-  @Column({ type: DataType.INTEGER, allowNull: false, field: 'letter_type_id' })
-  declare letterTypeId: number;
-
-  @ForeignKey(() => LetterStatus)
   @Column({
-    type: DataType.INTEGER,
+    type: DataType.ENUM,
+    values: Object.values(LetterStatusEnum),
     allowNull: false,
-    field: 'letter_status_id',
+    field: 'letter_status',
   })
-  declare letterStatusId: number;
+  declare letterStatus: LetterStatusEnum;
+
+  @Column({
+    type: DataType.ENUM,
+    values: Object.values(LetterTypeEnum),
+    allowNull: false,
+    field: 'letter_type',
+  })
+  declare letterType: LetterTypeEnum;
 
   @Column({ type: DataType.TEXT, allowNull: false })
   declare html: string;
@@ -59,4 +72,4 @@ class Letter extends Model {
   // declare returnAddressId: number;
 }
 
-export { Letter };
+export { Letter, LetterStatusEnum, LetterTypeEnum };

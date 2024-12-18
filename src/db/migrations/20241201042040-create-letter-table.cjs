@@ -3,6 +3,9 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
+    const LetterStatusEnum = ['SENT', 'UNSENT', 'UNDELIVERABLE'];
+    const LetterTypeEnum = ['SNAIL_MAIL', 'EMAIL'];
+
     return queryInterface.createTable('letters', {
       id: {
         type: Sequelize.INTEGER,
@@ -42,27 +45,17 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
-      letterTypeId: {
-        field: 'letter_type_id',
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'letter_types',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+      letterStatus: {
+        field: 'letter_status',
+        type: Sequelize.ENUM,
+        values: Object.values(LetterStatusEnum),
+        allowNull: false
       },
-      letterStatusId: {
-        field: 'letter_status_id',
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'letter_statuses',
-          key: 'id'
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE'
+      letterType: {
+        field: 'letter_type',
+        type: Sequelize.ENUM,
+        values: Object.values(LetterTypeEnum),
+        allowNull: false
       },
       html: {
         type: Sequelize.TEXT,
