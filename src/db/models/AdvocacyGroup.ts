@@ -1,5 +1,7 @@
 import { Table, Column, Model, DataType, Index } from 'sequelize-typescript';
 
+type AdvocacyGroupTypes = 'grassroots'|'enviroment'| 'pac'| 'indigenous_tribe'
+
 @Table({
   tableName: 'advocacy_groups',
   createdAt: 'created_at',
@@ -24,6 +26,10 @@ class AdvocacyGroup extends Model {
   @Index({ unique: true })
   @Column({ type: DataType.STRING, allowNull: false })
   declare email: string;
+
+  //added Column for Advocacy Group Types
+  @Column({type:DataType.ENUM, allowNull:false})
+  declare type: AdvocacyGroupTypes;
 }
 
 export { AdvocacyGroup };

@@ -6,6 +6,7 @@ describe('AdvocacyGroup Model', () => {
       name: 'Green Team',
       mainContact: 'John Doe',
       email: 'gogreen@gmail.com',
+      type: 'grassroot'
     });
 
     expect(advocacyGroup).toBeInstanceOf(AdvocacyGroup);
@@ -13,7 +14,9 @@ describe('AdvocacyGroup Model', () => {
     expect(advocacyGroup.name).toBe('Green Team');
     expect(advocacyGroup.mainContact).toBe('John Doe');
     expect(advocacyGroup.email).toBe('gogreen@gmail.com');
-  });
+    expect(advocacyGroup.type).toBe('grassroot');
+  
+  })
 
   it('tests for unique email implementation', async () => {
     await AdvocacyGroup.create({
