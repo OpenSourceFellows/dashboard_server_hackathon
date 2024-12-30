@@ -9,16 +9,11 @@ import { Campaign } from '@db/models/Campaign.ts';
 import Transaction from '@db/models/Transaction.ts';
 import Constituent from '@db/models/Constituent.ts';
 
-enum LetterStatusEnum {
-  SENT = 'SENT',
-  UNSENT = 'UNSENT',
-  UNDELIVERABLE = 'UNDELIVERABLE',
-}
+const STATUS = ['undeliverable', 'unsent', 'sent'] as const;
+type Status = typeof STATUS[number];
 
-enum LetterTypeEnum {
-  SNAIL_MAIL = 'SNAIL_MAIL',
-  EMAIL = 'EMAIL',
-}
+const DELIVERY_METHOD = ['email', 'snail_mail'] as const;
+type DeliveryMethod = typeof DELIVERY_METHOD[number];
 
 @Table({
   tableName: 'letters',
@@ -43,19 +38,19 @@ class Letter extends Model {
 
   @Column({
     type: DataType.ENUM,
-    values: Object.values(LetterStatusEnum),
+    values: STATUS,
     allowNull: false,
-    field: 'letter_status',
+    field: 'status',
   })
-  declare letterStatus: LetterStatusEnum;
+  declare status: Status;
 
   @Column({
     type: DataType.ENUM,
-    values: Object.values(LetterTypeEnum),
+    values: DELIVERY_METHOD,
     allowNull: false,
-    field: 'letter_type',
+    field: 'delivery_method',
   })
-  declare letterType: LetterTypeEnum;
+  declare deliveryMethod: DeliveryMethod;
 
   @Column({ type: DataType.TEXT, allowNull: false })
   declare html: string;
@@ -72,4 +67,4 @@ class Letter extends Model {
   // declare returnAddressId: number;
 }
 
-export { Letter, LetterStatusEnum, LetterTypeEnum };
+export { Letter, type Status, type DeliveryMethod };
