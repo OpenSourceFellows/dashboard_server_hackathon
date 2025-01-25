@@ -128,29 +128,4 @@ describe('Letter Model', () => {
     const found = await Letter.findByPk(letter.id);
     expect(found).toBeNull();
   });
-
-  // Commneted out because of the eslint error thrown (line 149)
-  // it.each(['campaignId', 'transactionId', 'constituentId', 'status', 'deliveryMethod', 'html', 'mergeVariables'])(
-  //   'should throw an error if %s is missing', async (missingField) => {
-  //     const MOCK_CAMPAIGN_ID = 2769;
-  //     const MOCK_TRANSACTION_ID = 3798;
-  //     const MOCK_CONSTITUENT_ID = 6510;
-
-  //     const letter = {
-  //       campaignId: MOCK_CAMPAIGN_ID,
-  //       transactionId: MOCK_TRANSACTION_ID,
-  //       constituentId: MOCK_CONSTITUENT_ID,
-  //       status: 'sent' as Status,
-  //       deliveryMethod: 'email' as DeliveryMethod,
-  //       html: '<p>Hello, World!</p>',
-  //       mergeVariables: { firstName: 'John', lastName: 'Doe' },
-  //     };
-
-  //     // eslint error: Do not delete dynamically computed property keys. eslint@typescript-eslint/no-dynamic-delete
-  //     delete letter[missingField as keyof typeof letter];
-
-  //     await expect(Letter.create(letter)).rejects.toThrow(`notNull Violation: Letter.${missingField} cannot be null`);
-  //   },
-  // );
-
 });
