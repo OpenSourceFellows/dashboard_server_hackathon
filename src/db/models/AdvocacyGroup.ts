@@ -1,5 +1,8 @@
 import { Table, Column, Model, DataType, Index } from 'sequelize-typescript';
 
+type AdvocacyGroupType = 'grassroots' | 'enviroment' | 'pac' | 'indigenous_tribe';
+const advocacyGroupTypes: AdvocacyGroupType[] = [ 'grassroots', 'enviroment', 'pac', 'indigenous_tribe' ];
+
 @Table({
   tableName: 'advocacy_groups',
   createdAt: 'created_at',
@@ -24,6 +27,16 @@ class AdvocacyGroup extends Model {
   @Index({ unique: true })
   @Column({ type: DataType.STRING, allowNull: false })
   declare email: string;
+
+  //added Column for Advocacy Group Types
+  @Column({ 
+    type:DataType.ENUM, 
+    field: 'advocacy_group_type',
+    values: advocacyGroupTypes, 
+    defaultValue: '', 
+    allowNull:false, 
+  })
+  declare type: AdvocacyGroupType;
 }
 
 export { AdvocacyGroup };
