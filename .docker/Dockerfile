@@ -1,6 +1,7 @@
-FROM node:20-alpine
+FROM node:22-alpine
 
 # This will install pnpm (https://nodejs.org/api/corepack.html)
+RUN export COREPACK_ENABLE_AUTO_PIN=0
 RUN corepack enable
 RUN corepack use pnpm@*
 
@@ -11,9 +12,5 @@ WORKDIR ${WORKDIR}
 # that they do not have to be re-installed when the image rebuilds
 ADD package.json   ${WORKDIR}
 ADD pnpm-lock.yaml ${WORKDIR}
-
-# Set up git
-RUN apk add git
-ADD git-config.txt ${WORKDIR}
 
 EXPOSE 5000
