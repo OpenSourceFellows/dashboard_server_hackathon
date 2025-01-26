@@ -1,7 +1,7 @@
 import { Table, Column, Model, DataType, Index } from 'sequelize-typescript';
 
-type AdvocacyGroupType = 'grassroots' | 'enviroment' | 'pac' | 'indigenous_tribe' | '';
-const advocacyGroupTypes: AdvocacyGroupType[] = [ 'grassroots', 'enviroment', 'pac', 'indigenous_tribe', '' ];
+type AdvocacyGroupType = 'grassroots' | 'enviroment' | 'pac' | 'indigenous_tribe';
+const advocacyGroupTypes: AdvocacyGroupType[] = [ 'grassroots', 'enviroment', 'pac', 'indigenous_tribe' ];
 
 @Table({
   tableName: 'advocacy_groups',
