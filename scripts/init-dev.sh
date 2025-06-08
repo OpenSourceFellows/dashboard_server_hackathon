@@ -16,5 +16,9 @@ done < "$filename"
 git config --global user.name "$username"
 git config --global user.email "$email"
 
+# Run initial build commands
+pnpm install
+pnpm db:rebuild
+
 # sleep infinity so the container doesn't shut down
 sleep infinity
