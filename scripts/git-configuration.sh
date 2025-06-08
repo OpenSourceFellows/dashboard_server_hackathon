@@ -1,7 +1,7 @@
 #! /bin/bash
 
 # Set up git info
-filename="git-config.txt"
+filename=".gitconfig"
 
 while IFS="=" read -r key value; do
   key=$(echo "$key" | xargs)
