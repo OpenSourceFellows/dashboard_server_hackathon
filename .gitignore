@@ -16,3 +16,6 @@ git-config.txt
 start
 stop
 rebuild
+
+# Personalized git configuration
+.gitconfig
