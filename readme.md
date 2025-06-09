@@ -1,38 +1,38 @@
-# Amplify Server
+# Dashboard Server
+This powers the map-dashboard app.
 
-This repository houses the source code for the Amplify front-end. It uses Vue 3 and Vuetify.
+## Usage Instructions
+First, add your git display name and email address to `.gitconfig`.
 
-## Recommended IDE Setup
+Then, using any editor that supports Devcontainers, open in a dev container context.
 
-We **highly** recommend [VS Code](https://code.visualstudio.com/) for its great plugins. The project is also setup for auto-linting with VSCode on file save!
+For VSCode, install the extension `Remote Development`
+https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack,
+and open in a dev container window.
 
-## Running the App
-
-Using Docker is the best way to run the app for development, but if you have `pnpm` installed locally you can run it like any old Vue application. **Please use only pnpm to run the project or handle dependencies!** Different tools like `yarn` and `npm` are not interoperable with `pnpm` (or each other) and will cause problems when intermingled.
-
-Once you have Docker running, you can build a container and enter it with
+You can also run soley in Docker. Simply run
+```bash
+docker compose -f .devcontainer/docker-compose.yml up -d
 ```
-./scripts/start.sh
-```
-Once inside, run
-```
+
+##
+To start the development server inside the container
+```bash
 pnpm dev
 ```
-to start the development server. The app will run on port 8080 so make sure that is available on your local machine or you probably won't be able to access the app in your browser.
 
-To exit the conainer, shut down the dev server with `ctrl + c` and you can just type `exit`.
+## Database Operations
+A development container running Postgres should automatically start
+and be available with the most recent migration.
 
-To shut down the container, use
+You can rebuild your development database with
+```bash
+pnpm db:rebuild
 ```
-./scripts/stop.sh
-```
-You may need to rebuild the container from time to time and can do that with
-```
-./scripts/rebuild.sh
-```
+See `package.json` for a full list of db commands.
 
 ## Testing
-We use Vitest for testing, which has a hot reloading feature. This means you can write a test and it will re-run when you save the test file or the source file for the code you're testing. You can start this with
+You can run Jest with
 ```
 pnpm test
 ```
