@@ -15,7 +15,7 @@ concurrency:
 jobs:
   lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
 
       - name: Check out repo
@@ -36,6 +36,5 @@ jobs:
 
       - name: Run linter
         run: |
-          docker run --rm --memory=1g lint-amplify-server pnpm run lint
-
+          docker run --rm --memory=1g lint-amplify-server sh -c "pnpm install --frozen-lockfile && pnpm run lint"
       
