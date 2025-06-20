@@ -28,7 +28,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: .devcontainer/Dockerfile
+          file: .docker/Dockerfile
           tags: lint-amplify-server
           cache-from: type=gha
           cache-to: type=gha,mode=max
