@@ -1,5 +1,5 @@
 import { Table, Column, Model, DataType } from 'sequelize-typescript';
-import { Constituent } from './constituent.ts';
+// import { Constituent } from './constituent.ts';
 
 @Table({
   tableName: 'addresses',
