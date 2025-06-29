@@ -13,5 +13,5 @@ while IFS="=" read -r key value; do
   esac
 done < "$filename"
 
-git config --global user.name "$username"
+git config --global user.username "$username"
 git config --global user.email "$email"
