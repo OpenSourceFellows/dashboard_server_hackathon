@@ -17,7 +17,7 @@ try {
 const port = process.env.PORT;
 
 const server = app.listen(port, () => {
-  Logger.info(`Amplify started on port ${port}`);
+  Logger.info(`dashboard_server started on port ${port}`);
 });
 
 // These listeners will shut the app down gracefully.
