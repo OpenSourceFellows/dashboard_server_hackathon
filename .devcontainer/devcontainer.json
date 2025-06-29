@@ -1,7 +1,7 @@
 {
   "name": "dashboard_server",
   "dockerComposeFile": [
-    "docker-compose.yml"
+    "../.docker/docker-compose.yml"
   ],
   "service": "dashboard_server",
   "workspaceFolder": "/app",

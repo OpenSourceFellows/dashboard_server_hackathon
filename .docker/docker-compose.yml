@@ -3,7 +3,7 @@ services:
     container_name: "dashboard_server"
     build:
       context: ../
-      dockerfile: .devcontainer/Dockerfile
+      dockerfile: .docker/Dockerfile
     environment:
       - DB_HOST=dashboard_db
     ports: 
