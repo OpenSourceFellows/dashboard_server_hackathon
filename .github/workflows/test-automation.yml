@@ -14,4 +14,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run tests
-        run: docker compose -f .docker/docker-compose.yml -f .docker/docker-compose.ci.yml up --abort-on-container-exit --exit-code-from dashboard_server
+        run: docker compose -f .docker/docker-compose.yml -f .docker/docker-compose.ci.test.yml up --abort-on-container-exit --exit-code-from dashboard_server
