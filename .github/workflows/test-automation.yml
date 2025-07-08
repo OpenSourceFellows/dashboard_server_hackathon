@@ -13,14 +13,5 @@ jobs:
       - name: Checkout repo code
         uses: actions/checkout@v4
 
-      - name: Create dummy git-config.txt
-        run: touch git-config.txt
-
-      - name: Setup Docker
-        run: docker compose -f .docker/docker-compose.yml up -d
-
-      - name: Install dependencies
-        run: docker exec dashboard_server pnpm install
-      
-      - name: Run Tests
-        run: docker exec dashboard_server pnpm test
+      - name: Run tests
+        run: docker compose -f .docker/docker-compose.yml -f .docker/docker-compose.ci.yml up --abort-on-container-exit --exit-code-from dashboard_server
