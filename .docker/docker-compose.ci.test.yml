@@ -1,0 +1,3 @@
+services:
+  dashboard_server:
+    command: ["bash", "-c", "pnpm db:rebuild && pnpm test"]
