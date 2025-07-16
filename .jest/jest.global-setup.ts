@@ -11,8 +11,7 @@ function globalSetup() {
   console.log('Test db dropped...');
   execSync('pnpm db:create:test');
   console.log('Test db re-created...');
-  execSync('pnpm db:migrate:test');
-  console.log('Test db migrated to current schema!');
+  
 }
 
 export default globalSetup;

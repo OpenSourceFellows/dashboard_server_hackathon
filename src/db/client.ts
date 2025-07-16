@@ -21,7 +21,7 @@ function createSequelize(config: NodeJS.ProcessEnv): Sequelize {
       dialect: 'postgres',
       host: config.DB_HOST,
       port: parseInt(config.DB_PORT),
-      models: ModelRegistry,
+      
       logging: enableDebugLogging(config.DB_QUERY_LOGGING),
     },
   );
