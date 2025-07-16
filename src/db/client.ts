@@ -1,6 +1,5 @@
 import 'dotenv/config';
 import { Sequelize } from 'sequelize-typescript';
-import ModelRegistry from '@db/models/model-registry.ts';
 import { Logger } from '@logger';
 
 function debugLogger(sql: string, timing?: number): void {
