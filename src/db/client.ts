@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { Sequelize } from 'sequelize-typescript';
+import ModelRegistry from '@db/models/model-registry.ts';
 import { Logger } from '@logger';
 
 function debugLogger(sql: string, timing?: number): void {
@@ -21,7 +22,7 @@ function createSequelize(config: NodeJS.ProcessEnv): Sequelize {
       dialect: 'postgres',
       host: config.DB_HOST,
       port: parseInt(config.DB_PORT),
-      
+      models: ModelRegistry,
       logging: enableDebugLogging(config.DB_QUERY_LOGGING),
     },
   );
