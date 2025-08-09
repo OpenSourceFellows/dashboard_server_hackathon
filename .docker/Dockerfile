@@ -4,6 +4,10 @@ ARG WORKDIR=/app
 WORKDIR ${WORKDIR}
 
 # This will install pnpm (https://nodejs.org/api/corepack.html)
+
+# Install git
+RUN apk add --no-cache git
+
 RUN export COREPACK_ENABLE_AUTO_PIN=0
 RUN corepack enable
 RUN corepack use pnpm@*
@@ -32,5 +36,7 @@ RUN pnpm install
 
 # Finally, copy the rest of the directory over
 COPY . .
+
+RUN pnpm install --frozen-lockfile
 
 EXPOSE 5000
